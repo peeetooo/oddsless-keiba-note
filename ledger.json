@@ -1,0 +1,1336 @@
+{
+ "rows": [
+  {
+   "race_id": "202606050501",
+   "date": "2026-12-19",
+   "place": "中山",
+   "R": 1,
+   "race_name": "サラ系2歳未勝利",
+   "umaban": 11,
+   "name": "サイモンオリエント",
+   "ai_rank": 1,
+   "prob": 0.725,
+   "furi5": 0,
+   "ninki_pred": "2",
+   "odds_pred": "5.4",
+   "tags": [
+    "ai1"
+   ],
+   "status": "pending"
+  },
+  {
+   "race_id": "202606050502",
+   "date": "2026-12-19",
+   "place": "中山",
+   "R": 2,
+   "race_name": "サラ系2歳未勝利",
+   "umaban": 9,
+   "name": "ベルグラース",
+   "ai_rank": 1,
+   "prob": 0.782,
+   "furi5": 0,
+   "ninki_pred": "2",
+   "odds_pred": "4.9",
+   "tags": [
+    "ai1"
+   ],
+   "status": "pending"
+  },
+  {
+   "race_id": "202606050503",
+   "date": "2026-12-19",
+   "place": "中山",
+   "R": 3,
+   "race_name": "サラ系2歳未勝利",
+   "umaban": 8,
+   "name": "ホウオウビリーヴ",
+   "ai_rank": 1,
+   "prob": 0.566,
+   "furi5": 0,
+   "ninki_pred": "2",
+   "odds_pred": "7.0",
+   "tags": [
+    "ai1"
+   ],
+   "status": "pending"
+  },
+  {
+   "race_id": "202606050504",
+   "date": "2026-12-19",
+   "place": "中山",
+   "R": 4,
+   "race_name": "サラ系2歳新馬",
+   "umaban": 7,
+   "name": "ダンディゾン",
+   "ai_rank": 1,
+   "prob": 0.6,
+   "furi5": 0,
+   "ninki_pred": "2",
+   "odds_pred": "5.0",
+   "tags": [
+    "ai1"
+   ],
+   "status": "pending"
+  },
+  {
+   "race_id": "202606050505",
+   "date": "2026-12-19",
+   "place": "中山",
+   "R": 5,
+   "race_name": "サラ系2歳新馬",
+   "umaban": 13,
+   "name": "セントベルナール",
+   "ai_rank": 1,
+   "prob": 0.526,
+   "furi5": 0,
+   "ninki_pred": "2",
+   "odds_pred": "3.5",
+   "tags": [
+    "ai1"
+   ],
+   "status": "pending"
+  },
+  {
+   "race_id": "202606050506",
+   "date": "2026-12-19",
+   "place": "中山",
+   "R": 6,
+   "race_name": "サラ系2歳新馬",
+   "umaban": 4,
+   "name": "スプロケット",
+   "ai_rank": 1,
+   "prob": 0.592,
+   "furi5": 0,
+   "ninki_pred": "3",
+   "odds_pred": "7.1",
+   "tags": [
+    "ai1"
+   ],
+   "status": "pending"
+  },
+  {
+   "race_id": "202606050507",
+   "date": "2026-12-19",
+   "place": "中山",
+   "R": 7,
+   "race_name": "サラ系2歳未勝利",
+   "umaban": 5,
+   "name": "レッドマウロア",
+   "ai_rank": 1,
+   "prob": 0.833,
+   "furi5": 0,
+   "ninki_pred": "1",
+   "odds_pred": "3.2",
+   "tags": [
+    "ai1"
+   ],
+   "status": "pending"
+  },
+  {
+   "race_id": "202606050508",
+   "date": "2026-12-19",
+   "place": "中山",
+   "R": 8,
+   "race_name": "サラ系3歳上500万円以下",
+   "umaban": 7,
+   "name": "ステラノヴァ",
+   "ai_rank": 1,
+   "prob": 0.581,
+   "furi5": 0,
+   "ninki_pred": "11",
+   "odds_pred": "24.8",
+   "tags": [
+    "ai1"
+   ],
+   "status": "pending"
+  },
+  {
+   "race_id": "202606050509",
+   "date": "2026-12-19",
+   "place": "中山",
+   "R": 9,
+   "race_name": "ひいらぎ賞",
+   "umaban": 4,
+   "name": "フィリオソラーレ",
+   "ai_rank": 1,
+   "prob": 0.826,
+   "furi5": 0,
+   "ninki_pred": "1",
+   "odds_pred": "2.1",
+   "tags": [
+    "ai1"
+   ],
+   "status": "pending"
+  },
+  {
+   "race_id": "202606050510",
+   "date": "2026-12-19",
+   "place": "中山",
+   "R": 10,
+   "race_name": "香取特別",
+   "umaban": 7,
+   "name": "タケルムサシ",
+   "ai_rank": 1,
+   "prob": 0.639,
+   "furi5": 0,
+   "ninki_pred": "1",
+   "odds_pred": "2.4",
+   "tags": [
+    "ai1"
+   ],
+   "status": "pending"
+  },
+  {
+   "race_id": "202606050511",
+   "date": "2026-12-19",
+   "place": "中山",
+   "R": 11,
+   "race_name": "ターコイズステークス",
+   "umaban": 12,
+   "name": "ジョイフルニュース",
+   "ai_rank": 1,
+   "prob": 0.577,
+   "furi5": 0,
+   "ninki_pred": "1",
+   "odds_pred": "2.7",
+   "tags": [
+    "ai1"
+   ],
+   "status": "pending"
+  },
+  {
+   "race_id": "202606050512",
+   "date": "2026-12-19",
+   "place": "中山",
+   "R": 12,
+   "race_name": "サラ系3歳上1000万円以下",
+   "umaban": 3,
+   "name": "エコロシード",
+   "ai_rank": 1,
+   "prob": 0.772,
+   "furi5": 0,
+   "ninki_pred": "1",
+   "odds_pred": "1.7",
+   "tags": [
+    "ai1"
+   ],
+   "status": "pending"
+  },
+  {
+   "race_id": "202607040501",
+   "date": "2026-12-19",
+   "place": "中京",
+   "R": 1,
+   "race_name": "サラ系2歳未勝利",
+   "umaban": 2,
+   "name": "タイセイパーシスト",
+   "ai_rank": 1,
+   "prob": 0.578,
+   "furi5": 0,
+   "ninki_pred": "4",
+   "odds_pred": "6.8",
+   "tags": [
+    "ai1"
+   ],
+   "status": "pending"
+  },
+  {
+   "race_id": "202607040502",
+   "date": "2026-12-19",
+   "place": "中京",
+   "R": 2,
+   "race_name": "サラ系3歳上500万円以下",
+   "umaban": 2,
+   "name": "ゴンタ",
+   "ai_rank": 3,
+   "prob": 0.314,
+   "furi5": 2,
+   "ninki_pred": "3",
+   "odds_pred": "7.2",
+   "tags": [
+    "honmei"
+   ],
+   "status": "pending"
+  },
+  {
+   "race_id": "202607040502",
+   "date": "2026-12-19",
+   "place": "中京",
+   "R": 2,
+   "race_name": "サラ系3歳上500万円以下",
+   "umaban": 9,
+   "name": "ケイアイアマゾン",
+   "ai_rank": 1,
+   "prob": 0.528,
+   "furi5": 1,
+   "ninki_pred": "7",
+   "odds_pred": "12.0",
+   "tags": [
+    "ai1"
+   ],
+   "status": "pending"
+  },
+  {
+   "race_id": "202607040503",
+   "date": "2026-12-19",
+   "place": "中京",
+   "R": 3,
+   "race_name": "サラ系3歳上500万円以下",
+   "umaban": 8,
+   "name": "ビスケットアソート",
+   "ai_rank": 1,
+   "prob": 0.486,
+   "furi5": 0,
+   "ninki_pred": "2",
+   "odds_pred": "6.0",
+   "tags": [
+    "ai1"
+   ],
+   "status": "pending"
+  },
+  {
+   "race_id": "202607040504",
+   "date": "2026-12-19",
+   "place": "中京",
+   "R": 4,
+   "race_name": "サラ系2歳未勝利",
+   "umaban": 10,
+   "name": "イグナイトフィール",
+   "ai_rank": 1,
+   "prob": 0.418,
+   "furi5": 0,
+   "ninki_pred": "2",
+   "odds_pred": "3.0",
+   "tags": [
+    "ai1"
+   ],
+   "status": "pending"
+  },
+  {
+   "race_id": "202607040505",
+   "date": "2026-12-19",
+   "place": "中京",
+   "R": 5,
+   "race_name": "サラ系2歳新馬",
+   "umaban": 7,
+   "name": "ミクニブレイブ",
+   "ai_rank": 1,
+   "prob": 0.297,
+   "furi5": 0,
+   "ninki_pred": "1",
+   "odds_pred": "1.3",
+   "tags": [
+    "ai1"
+   ],
+   "status": "pending"
+  },
+  {
+   "race_id": "202607040506",
+   "date": "2026-12-19",
+   "place": "中京",
+   "R": 6,
+   "race_name": "サラ系2歳未勝利",
+   "umaban": 11,
+   "name": "プリームスリール",
+   "ai_rank": 1,
+   "prob": 0.518,
+   "furi5": 0,
+   "ninki_pred": "6",
+   "odds_pred": "11.2",
+   "tags": [
+    "ai1"
+   ],
+   "status": "pending"
+  },
+  {
+   "race_id": "202607040507",
+   "date": "2026-12-19",
+   "place": "中京",
+   "R": 7,
+   "race_name": "サラ系3歳上500万円以下",
+   "umaban": 7,
+   "name": "ギンケイ",
+   "ai_rank": 1,
+   "prob": 0.482,
+   "furi5": 0,
+   "ninki_pred": "10",
+   "odds_pred": "127.4",
+   "tags": [
+    "ai1"
+   ],
+   "status": "pending"
+  },
+  {
+   "race_id": "202607040508",
+   "date": "2026-12-19",
+   "place": "中京",
+   "R": 8,
+   "race_name": "2026ヤングジョッキーズシリーズファイナルラウンド中京1戦",
+   "umaban": 9,
+   "name": "シュプリームレルム",
+   "ai_rank": 1,
+   "prob": 0.543,
+   "furi5": 0,
+   "ninki_pred": "3",
+   "odds_pred": "7.7",
+   "tags": [
+    "ai1"
+   ],
+   "status": "pending"
+  },
+  {
+   "race_id": "202607040509",
+   "date": "2026-12-19",
+   "place": "中京",
+   "R": 9,
+   "race_name": "スポーツ報知杯クリスマスローズステークス",
+   "umaban": 7,
+   "name": "ダイシンドラゴン",
+   "ai_rank": 1,
+   "prob": 0.446,
+   "furi5": 0,
+   "ninki_pred": "7",
+   "odds_pred": "36.8",
+   "tags": [
+    "ai1"
+   ],
+   "status": "pending"
+  },
+  {
+   "race_id": "202607040510",
+   "date": "2026-12-19",
+   "place": "中京",
+   "R": 10,
+   "race_name": "2026ヤングジョッキーズシリーズファイナルラウンド中京2戦",
+   "umaban": 16,
+   "name": "ダイシンリンク",
+   "ai_rank": 1,
+   "prob": 0.446,
+   "furi5": 1,
+   "ninki_pred": "11",
+   "odds_pred": "18.4",
+   "tags": [
+    "ai1"
+   ],
+   "status": "pending"
+  },
+  {
+   "race_id": "202607040511",
+   "date": "2026-12-19",
+   "place": "中京",
+   "R": 11,
+   "race_name": "尾頭橋ステークス",
+   "umaban": 6,
+   "name": "タガノアバンドーネ",
+   "ai_rank": 1,
+   "prob": 0.497,
+   "furi5": 0,
+   "ninki_pred": "4",
+   "odds_pred": "9.3",
+   "tags": [
+    "ai1"
+   ],
+   "status": "pending"
+  },
+  {
+   "race_id": "202607040512",
+   "date": "2026-12-19",
+   "place": "中京",
+   "R": 12,
+   "race_name": "サラ系3歳上500万円以下",
+   "umaban": 4,
+   "name": "ヤマニンアレシス",
+   "ai_rank": 1,
+   "prob": 0.368,
+   "furi5": 0,
+   "ninki_pred": "9",
+   "odds_pred": "52.8",
+   "tags": [
+    "ai1"
+   ],
+   "status": "pending"
+  },
+  {
+   "race_id": "202607040512",
+   "date": "2026-12-19",
+   "place": "中京",
+   "R": 12,
+   "race_name": "サラ系3歳上500万円以下",
+   "umaban": 15,
+   "name": "ソリスディエス",
+   "ai_rank": 17,
+   "prob": 0.027,
+   "furi5": 2,
+   "ninki_pred": "15",
+   "odds_pred": "105.6",
+   "tags": [
+    "honmei"
+   ],
+   "status": "pending"
+  },
+  {
+   "race_id": "202609050501",
+   "date": "2026-12-19",
+   "place": "阪神",
+   "R": 1,
+   "race_name": "サラ系2歳未勝利",
+   "umaban": 4,
+   "name": "ムーンパッセ",
+   "ai_rank": 1,
+   "prob": 0.659,
+   "furi5": 0,
+   "ninki_pred": "1",
+   "odds_pred": "1.8",
+   "tags": [
+    "ai1"
+   ],
+   "status": "pending"
+  },
+  {
+   "race_id": "202609050502",
+   "date": "2026-12-19",
+   "place": "阪神",
+   "R": 2,
+   "race_name": "サラ系2歳未勝利",
+   "umaban": 13,
+   "name": "フライウィズユー",
+   "ai_rank": 1,
+   "prob": 0.527,
+   "furi5": 0,
+   "ninki_pred": "4",
+   "odds_pred": "27.4",
+   "tags": [
+    "ai1"
+   ],
+   "status": "pending"
+  },
+  {
+   "race_id": "202609050503",
+   "date": "2026-12-19",
+   "place": "阪神",
+   "R": 3,
+   "race_name": "サラ系2歳未勝利",
+   "umaban": 14,
+   "name": "タイセイアレグロ",
+   "ai_rank": 1,
+   "prob": 0.66,
+   "furi5": 0,
+   "ninki_pred": "8",
+   "odds_pred": "26.4",
+   "tags": [
+    "ai1"
+   ],
+   "status": "pending"
+  },
+  {
+   "race_id": "202609050505",
+   "date": "2026-12-19",
+   "place": "阪神",
+   "R": 5,
+   "race_name": "サラ系2歳新馬",
+   "umaban": 11,
+   "name": "ヴァイスクレスト",
+   "ai_rank": 1,
+   "prob": 0.398,
+   "furi5": 0,
+   "ninki_pred": "4",
+   "odds_pred": "9.1",
+   "tags": [
+    "ai1"
+   ],
+   "status": "pending"
+  },
+  {
+   "race_id": "202609050506",
+   "date": "2026-12-19",
+   "place": "阪神",
+   "R": 6,
+   "race_name": "サラ系2歳新馬",
+   "umaban": 1,
+   "name": "サンパレイユ",
+   "ai_rank": 1,
+   "prob": 0.481,
+   "furi5": 0,
+   "ninki_pred": "5",
+   "odds_pred": "8.0",
+   "tags": [
+    "ai1"
+   ],
+   "status": "pending"
+  },
+  {
+   "race_id": "202609050507",
+   "date": "2026-12-19",
+   "place": "阪神",
+   "R": 7,
+   "race_name": "サラ系2歳未勝利",
+   "umaban": 11,
+   "name": "エイカイコールマン",
+   "ai_rank": 1,
+   "prob": 0.562,
+   "furi5": 0,
+   "ninki_pred": "10",
+   "odds_pred": "40.8",
+   "tags": [
+    "ai1"
+   ],
+   "status": "pending"
+  },
+  {
+   "race_id": "202609050508",
+   "date": "2026-12-19",
+   "place": "阪神",
+   "R": 8,
+   "race_name": "サラ系3歳上500万円以下",
+   "umaban": 1,
+   "name": "ゲタリア",
+   "ai_rank": 1,
+   "prob": 0.671,
+   "furi5": 0,
+   "ninki_pred": "4",
+   "odds_pred": "7.4",
+   "tags": [
+    "ai1"
+   ],
+   "status": "pending"
+  },
+  {
+   "race_id": "202609050509",
+   "date": "2026-12-19",
+   "place": "阪神",
+   "R": 9,
+   "race_name": "ポインセチアステークス",
+   "umaban": 5,
+   "name": "ストライクアロー",
+   "ai_rank": 1,
+   "prob": 0.499,
+   "furi5": 0,
+   "ninki_pred": "10",
+   "odds_pred": "63.0",
+   "tags": [
+    "ai1"
+   ],
+   "status": "pending"
+  },
+  {
+   "race_id": "202609050510",
+   "date": "2026-12-19",
+   "place": "阪神",
+   "R": 10,
+   "race_name": "境港特別",
+   "umaban": 1,
+   "name": "ニュークレド",
+   "ai_rank": 1,
+   "prob": 0.71,
+   "furi5": 0,
+   "ninki_pred": "4",
+   "odds_pred": "6.8",
+   "tags": [
+    "ai1"
+   ],
+   "status": "pending"
+  },
+  {
+   "race_id": "202609050511",
+   "date": "2026-12-19",
+   "place": "阪神",
+   "R": 11,
+   "race_name": "タンザナイトステークス",
+   "umaban": 5,
+   "name": "ジャスパーディビネ",
+   "ai_rank": 1,
+   "prob": 0.665,
+   "furi5": 0,
+   "ninki_pred": "1",
+   "odds_pred": "2.4",
+   "tags": [
+    "ai1"
+   ],
+   "status": "pending"
+  },
+  {
+   "race_id": "202609050511",
+   "date": "2026-12-19",
+   "place": "阪神",
+   "R": 11,
+   "race_name": "タンザナイトステークス",
+   "umaban": 7,
+   "name": "フィオライア",
+   "ai_rank": 10,
+   "prob": 0.125,
+   "furi5": 2,
+   "ninki_pred": "9",
+   "odds_pred": "42.3",
+   "tags": [
+    "honmei"
+   ],
+   "status": "pending"
+  },
+  {
+   "race_id": "202609050512",
+   "date": "2026-12-19",
+   "place": "阪神",
+   "R": 12,
+   "race_name": "サラ系3歳上1000万円以下",
+   "umaban": 13,
+   "name": "マウンテンバローズ",
+   "ai_rank": 1,
+   "prob": 0.606,
+   "furi5": 0,
+   "ninki_pred": "2",
+   "odds_pred": "5.1",
+   "tags": [
+    "ai1"
+   ],
+   "status": "pending"
+  },
+  {
+   "race_id": "202606050601",
+   "date": "2026-12-20",
+   "place": "中山",
+   "R": 1,
+   "race_name": "サラ系2歳未勝利",
+   "umaban": 99,
+   "name": "ヴェルデノヴァ",
+   "ai_rank": 1,
+   "prob": 0.8,
+   "furi5": 0,
+   "ninki_pred": null,
+   "odds_pred": null,
+   "tags": [
+    "ai1"
+   ],
+   "status": "pending"
+  },
+  {
+   "race_id": "202606050602",
+   "date": "2026-12-20",
+   "place": "中山",
+   "R": 2,
+   "race_name": "サラ系2歳未勝利",
+   "umaban": 99,
+   "name": "ロジグローリー",
+   "ai_rank": 1,
+   "prob": 0.719,
+   "furi5": 0,
+   "ninki_pred": null,
+   "odds_pred": null,
+   "tags": [
+    "ai1"
+   ],
+   "status": "pending"
+  },
+  {
+   "race_id": "202606050603",
+   "date": "2026-12-20",
+   "place": "中山",
+   "R": 3,
+   "race_name": "サラ系2歳未勝利",
+   "umaban": 99,
+   "name": "リゼスカーレット",
+   "ai_rank": 1,
+   "prob": 0.479,
+   "furi5": 0,
+   "ninki_pred": null,
+   "odds_pred": null,
+   "tags": [
+    "ai1"
+   ],
+   "status": "pending"
+  },
+  {
+   "race_id": "202606050605",
+   "date": "2026-12-20",
+   "place": "中山",
+   "R": 5,
+   "race_name": "サラ系2歳新馬",
+   "umaban": 99,
+   "name": "ロイヤルブラック",
+   "ai_rank": 1,
+   "prob": 0.268,
+   "furi5": 0,
+   "ninki_pred": null,
+   "odds_pred": null,
+   "tags": [
+    "ai1"
+   ],
+   "status": "pending"
+  },
+  {
+   "race_id": "202606050606",
+   "date": "2026-12-20",
+   "place": "中山",
+   "R": 6,
+   "race_name": "サラ系2歳新馬",
+   "umaban": 99,
+   "name": "ロジエッセンス",
+   "ai_rank": 1,
+   "prob": 0.429,
+   "furi5": 0,
+   "ninki_pred": null,
+   "odds_pred": null,
+   "tags": [
+    "ai1"
+   ],
+   "status": "pending"
+  },
+  {
+   "race_id": "202606050607",
+   "date": "2026-12-20",
+   "place": "中山",
+   "R": 7,
+   "race_name": "サラ系2歳未勝利",
+   "umaban": 99,
+   "name": "ローズエクエス",
+   "ai_rank": 1,
+   "prob": 0.422,
+   "furi5": 0,
+   "ninki_pred": null,
+   "odds_pred": null,
+   "tags": [
+    "ai1"
+   ],
+   "status": "pending"
+  },
+  {
+   "race_id": "202606050608",
+   "date": "2026-12-20",
+   "place": "中山",
+   "R": 8,
+   "race_name": "サラ系3歳上500万円以下",
+   "umaban": 99,
+   "name": "ヴァンデスペランス",
+   "ai_rank": 1,
+   "prob": 0.413,
+   "furi5": 0,
+   "ninki_pred": null,
+   "odds_pred": null,
+   "tags": [
+    "ai1"
+   ],
+   "status": "pending"
+  },
+  {
+   "race_id": "202606050609",
+   "date": "2026-12-20",
+   "place": "中山",
+   "R": 9,
+   "race_name": "チバテレ杯",
+   "umaban": 99,
+   "name": "レッセパッセ",
+   "ai_rank": 1,
+   "prob": 0.344,
+   "furi5": 0,
+   "ninki_pred": null,
+   "odds_pred": null,
+   "tags": [
+    "ai1"
+   ],
+   "status": "pending"
+  },
+  {
+   "race_id": "202606050610",
+   "date": "2026-12-20",
+   "place": "中山",
+   "R": 10,
+   "race_name": "北総ステークス",
+   "umaban": 99,
+   "name": "ヴァナルガンド",
+   "ai_rank": 1,
+   "prob": 0.566,
+   "furi5": 0,
+   "ninki_pred": null,
+   "odds_pred": null,
+   "tags": [
+    "ai1"
+   ],
+   "status": "pending"
+  },
+  {
+   "race_id": "202606050611",
+   "date": "2026-12-20",
+   "place": "中山",
+   "R": 11,
+   "race_name": "ディセンバーステークス",
+   "umaban": 99,
+   "name": "ヴァルキリーバース",
+   "ai_rank": 1,
+   "prob": 0.27,
+   "furi5": 0,
+   "ninki_pred": null,
+   "odds_pred": null,
+   "tags": [
+    "ai1"
+   ],
+   "status": "pending"
+  },
+  {
+   "race_id": "202606050612",
+   "date": "2026-12-20",
+   "place": "中山",
+   "R": 12,
+   "race_name": "サラ系3歳上1000万円以下",
+   "umaban": 99,
+   "name": "レッドレナート",
+   "ai_rank": 1,
+   "prob": 0.415,
+   "furi5": 0,
+   "ninki_pred": null,
+   "odds_pred": null,
+   "tags": [
+    "ai1"
+   ],
+   "status": "pending"
+  },
+  {
+   "race_id": "202607040601",
+   "date": "2026-12-20",
+   "place": "中京",
+   "R": 1,
+   "race_name": "サラ系2歳未勝利",
+   "umaban": 99,
+   "name": "ヴァンダローム",
+   "ai_rank": 1,
+   "prob": 0.639,
+   "furi5": 0,
+   "ninki_pred": null,
+   "odds_pred": null,
+   "tags": [
+    "ai1"
+   ],
+   "status": "pending"
+  },
+  {
+   "race_id": "202607040602",
+   "date": "2026-12-20",
+   "place": "中京",
+   "R": 2,
+   "race_name": "サラ系3歳上500万円以下",
+   "umaban": 99,
+   "name": "ワンダーイロネ",
+   "ai_rank": 1,
+   "prob": 0.533,
+   "furi5": 0,
+   "ninki_pred": null,
+   "odds_pred": null,
+   "tags": [
+    "ai1"
+   ],
+   "status": "pending"
+  },
+  {
+   "race_id": "202607040603",
+   "date": "2026-12-20",
+   "place": "中京",
+   "R": 3,
+   "race_name": "サラ系3歳上500万円以下",
+   "umaban": 99,
+   "name": "ロードスタニング",
+   "ai_rank": 1,
+   "prob": 0.378,
+   "furi5": 0,
+   "ninki_pred": null,
+   "odds_pred": null,
+   "tags": [
+    "ai1"
+   ],
+   "status": "pending"
+  },
+  {
+   "race_id": "202607040604",
+   "date": "2026-12-20",
+   "place": "中京",
+   "R": 4,
+   "race_name": "サラ系2歳未勝利",
+   "umaban": 99,
+   "name": "レインボースター",
+   "ai_rank": 1,
+   "prob": 0.651,
+   "furi5": 0,
+   "ninki_pred": null,
+   "odds_pred": null,
+   "tags": [
+    "ai1"
+   ],
+   "status": "pending"
+  },
+  {
+   "race_id": "202607040605",
+   "date": "2026-12-20",
+   "place": "中京",
+   "R": 5,
+   "race_name": "サラ系2歳新馬",
+   "umaban": 99,
+   "name": "ヴェロキタス",
+   "ai_rank": 1,
+   "prob": 0.289,
+   "furi5": 0,
+   "ninki_pred": null,
+   "odds_pred": null,
+   "tags": [
+    "ai1"
+   ],
+   "status": "pending"
+  },
+  {
+   "race_id": "202607040606",
+   "date": "2026-12-20",
+   "place": "中京",
+   "R": 6,
+   "race_name": "サラ系3歳上500万円以下",
+   "umaban": 99,
+   "name": "ワールドブレイヴ",
+   "ai_rank": 1,
+   "prob": 0.423,
+   "furi5": 0,
+   "ninki_pred": null,
+   "odds_pred": null,
+   "tags": [
+    "ai1"
+   ],
+   "status": "pending"
+  },
+  {
+   "race_id": "202607040607",
+   "date": "2026-12-20",
+   "place": "中京",
+   "R": 7,
+   "race_name": "サラ系3歳上500万円以下",
+   "umaban": 99,
+   "name": "レフレール",
+   "ai_rank": 1,
+   "prob": 0.44,
+   "furi5": 0,
+   "ninki_pred": null,
+   "odds_pred": null,
+   "tags": [
+    "ai1"
+   ],
+   "status": "pending"
+  },
+  {
+   "race_id": "202607040608",
+   "date": "2026-12-20",
+   "place": "中京",
+   "R": 8,
+   "race_name": "サラ系3歳上500万円以下",
+   "umaban": 99,
+   "name": "レッドパラジウム",
+   "ai_rank": 1,
+   "prob": 0.386,
+   "furi5": 1,
+   "ninki_pred": null,
+   "odds_pred": null,
+   "tags": [
+    "ai1"
+   ],
+   "status": "pending"
+  },
+  {
+   "race_id": "202607040609",
+   "date": "2026-12-20",
+   "place": "中京",
+   "R": 9,
+   "race_name": "寒椿賞",
+   "umaban": 99,
+   "name": "ルージュミスティカ",
+   "ai_rank": 1,
+   "prob": 0.334,
+   "furi5": 0,
+   "ninki_pred": null,
+   "odds_pred": null,
+   "tags": [
+    "ai1"
+   ],
+   "status": "pending"
+  },
+  {
+   "race_id": "202607040610",
+   "date": "2026-12-20",
+   "place": "中京",
+   "R": 10,
+   "race_name": "名古屋日刊スポーツ杯",
+   "umaban": 99,
+   "name": "ヴォワラクテ",
+   "ai_rank": 1,
+   "prob": 0.592,
+   "furi5": 0,
+   "ninki_pred": null,
+   "odds_pred": null,
+   "tags": [
+    "ai1"
+   ],
+   "status": "pending"
+  },
+  {
+   "race_id": "202607040611",
+   "date": "2026-12-20",
+   "place": "中京",
+   "R": 11,
+   "race_name": "コールドムーンステークス",
+   "umaban": 99,
+   "name": "ルクスデイジー",
+   "ai_rank": 1,
+   "prob": 0.373,
+   "furi5": 0,
+   "ninki_pred": null,
+   "odds_pred": null,
+   "tags": [
+    "ai1"
+   ],
+   "status": "pending"
+  },
+  {
+   "race_id": "202607040612",
+   "date": "2026-12-20",
+   "place": "中京",
+   "R": 12,
+   "race_name": "尾張特別",
+   "umaban": 99,
+   "name": "ワインクーラー",
+   "ai_rank": 1,
+   "prob": 0.425,
+   "furi5": 0,
+   "ninki_pred": null,
+   "odds_pred": null,
+   "tags": [
+    "ai1"
+   ],
+   "status": "pending"
+  },
+  {
+   "race_id": "202609050601",
+   "date": "2026-12-20",
+   "place": "阪神",
+   "R": 1,
+   "race_name": "サラ系2歳未勝利",
+   "umaban": 99,
+   "name": "ヒガンバナ",
+   "ai_rank": 1,
+   "prob": 0.61,
+   "furi5": 0,
+   "ninki_pred": null,
+   "odds_pred": null,
+   "tags": [
+    "ai1"
+   ],
+   "status": "pending"
+  },
+  {
+   "race_id": "202609050602",
+   "date": "2026-12-20",
+   "place": "阪神",
+   "R": 2,
+   "race_name": "サラ系2歳未勝利",
+   "umaban": 99,
+   "name": "ホーショプレート",
+   "ai_rank": 1,
+   "prob": 0.742,
+   "furi5": 0,
+   "ninki_pred": null,
+   "odds_pred": null,
+   "tags": [
+    "ai1"
+   ],
+   "status": "pending"
+  },
+  {
+   "race_id": "202609050603",
+   "date": "2026-12-20",
+   "place": "阪神",
+   "R": 3,
+   "race_name": "サラ系2歳未勝利",
+   "umaban": 99,
+   "name": "ルーメンルーナエ",
+   "ai_rank": 1,
+   "prob": 0.834,
+   "furi5": 0,
+   "ninki_pred": null,
+   "odds_pred": null,
+   "tags": [
+    "ai1"
+   ],
+   "status": "pending"
+  },
+  {
+   "race_id": "202609050604",
+   "date": "2026-12-20",
+   "place": "阪神",
+   "R": 4,
+   "race_name": "サラ系2歳未勝利",
+   "umaban": 99,
+   "name": "レイデアルマス",
+   "ai_rank": 1,
+   "prob": 0.635,
+   "furi5": 0,
+   "ninki_pred": null,
+   "odds_pred": null,
+   "tags": [
+    "ai1"
+   ],
+   "status": "pending"
+  },
+  {
+   "race_id": "202609050605",
+   "date": "2026-12-20",
+   "place": "阪神",
+   "R": 5,
+   "race_name": "サラ系2歳新馬",
+   "umaban": 99,
+   "name": "ランスオブプレッジ",
+   "ai_rank": 1,
+   "prob": 0.615,
+   "furi5": 0,
+   "ninki_pred": null,
+   "odds_pred": null,
+   "tags": [
+    "ai1"
+   ],
+   "status": "pending"
+  },
+  {
+   "race_id": "202609050606",
+   "date": "2026-12-20",
+   "place": "阪神",
+   "R": 6,
+   "race_name": "サラ系2歳新馬",
+   "umaban": 99,
+   "name": "メイショウキレイ",
+   "ai_rank": 1,
+   "prob": 0.398,
+   "furi5": 0,
+   "ninki_pred": null,
+   "odds_pred": null,
+   "tags": [
+    "ai1"
+   ],
+   "status": "pending"
+  },
+  {
+   "race_id": "202609050607",
+   "date": "2026-12-20",
+   "place": "阪神",
+   "R": 7,
+   "race_name": "サラ系3歳上500万円以下",
+   "umaban": 99,
+   "name": "リボンインザスカイ",
+   "ai_rank": 1,
+   "prob": 0.519,
+   "furi5": 0,
+   "ninki_pred": null,
+   "odds_pred": null,
+   "tags": [
+    "ai1"
+   ],
+   "status": "pending"
+  },
+  {
+   "race_id": "202609050608",
+   "date": "2026-12-20",
+   "place": "阪神",
+   "R": 8,
+   "race_name": "サラ系3歳上1000万円以下",
+   "umaban": 99,
+   "name": "ロードアマルフィ",
+   "ai_rank": 1,
+   "prob": 0.646,
+   "furi5": 1,
+   "ninki_pred": null,
+   "odds_pred": null,
+   "tags": [
+    "ai1"
+   ],
+   "status": "pending"
+  },
+  {
+   "race_id": "202609050609",
+   "date": "2026-12-20",
+   "place": "阪神",
+   "R": 9,
+   "race_name": "御影ステークス",
+   "umaban": 99,
+   "name": "ヤマニンシュラ",
+   "ai_rank": 1,
+   "prob": 0.665,
+   "furi5": 0,
+   "ninki_pred": null,
+   "odds_pred": null,
+   "tags": [
+    "ai1"
+   ],
+   "status": "pending"
+  },
+  {
+   "race_id": "202609050610",
+   "date": "2026-12-20",
+   "place": "阪神",
+   "R": 10,
+   "race_name": "ベテルギウスステークス",
+   "umaban": 99,
+   "name": "ヴァンヤール",
+   "ai_rank": 1,
+   "prob": 0.52,
+   "furi5": 0,
+   "ninki_pred": null,
+   "odds_pred": null,
+   "tags": [
+    "ai1"
+   ],
+   "status": "pending"
+  },
+  {
+   "race_id": "202609050611",
+   "date": "2026-12-20",
+   "place": "阪神",
+   "R": 11,
+   "race_name": "朝日杯フューチュリティステークス",
+   "umaban": 8,
+   "name": "イッペイ",
+   "ai_rank": 5,
+   "prob": 0.276,
+   "furi5": 2,
+   "ninki_pred": "9",
+   "odds_pred": "24.2",
+   "tags": [
+    "honmei"
+   ],
+   "status": "pending"
+  },
+  {
+   "race_id": "202609050611",
+   "date": "2026-12-20",
+   "place": "阪神",
+   "R": 11,
+   "race_name": "朝日杯フューチュリティステークス",
+   "umaban": 10,
+   "name": "トウシンマジック",
+   "ai_rank": 1,
+   "prob": 0.366,
+   "furi5": 0,
+   "ninki_pred": "4",
+   "odds_pred": "10.7",
+   "tags": [
+    "ai1"
+   ],
+   "status": "pending"
+  },
+  {
+   "race_id": "202609050612",
+   "date": "2026-12-20",
+   "place": "阪神",
+   "R": 12,
+   "race_name": "六甲アイランドステークス",
+   "umaban": 99,
+   "name": "レッドキングリー",
+   "ai_rank": 1,
+   "prob": 0.425,
+   "furi5": 0,
+   "ninki_pred": null,
+   "odds_pred": null,
+   "tags": [
+    "ai1"
+   ],
+   "status": "pending"
+  }
+ ]
+}
