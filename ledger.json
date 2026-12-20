@@ -163,7 +163,12 @@
    "tags": [
     "nerai"
    ],
-   "status": "pending"
+   "status": "done",
+   "rank": 13,
+   "ninki": 8,
+   "odds": 33.3,
+   "fuku": 0,
+   "tan": 0
   },
   {
    "race_id": "202606050505",
@@ -464,7 +469,12 @@
    "tags": [
     "nerai"
    ],
-   "status": "pending"
+   "status": "done",
+   "rank": 8,
+   "ninki": 5,
+   "odds": 16.3,
+   "fuku": 0,
+   "tan": 0
   },
   {
    "race_id": "202607040501",
