@@ -1561,7 +1561,10 @@
    "tags": [
     "ai1"
    ],
-   "status": "pending"
+   "status": "void",
+   "rank": null,
+   "fuku": 0,
+   "tan": 0
   },
   {
    "race_id": "202606050609",
@@ -1685,6 +1688,35 @@
    "place": "中京",
    "R": 1,
    "race_name": "サラ系2歳未勝利",
+   "umaban": 6,
+   "name": "アポカリプト",
+   "ai_rank": 2,
+   "prob": 0.613,
+   "furi5": 0,
+   "jc": {
+    "n": 60,
+    "rec": [
+     3,
+     5,
+     6,
+     46
+    ],
+    "fuk": 115,
+    "tan": 64
+   },
+   "ninki_pred": null,
+   "odds_pred": null,
+   "tags": [
+    "nerai"
+   ],
+   "status": "pending"
+  },
+  {
+   "race_id": "202607040601",
+   "date": "2026-12-20",
+   "place": "中京",
+   "R": 1,
+   "race_name": "サラ系2歳未勝利",
    "umaban": 7,
    "name": "ブレイヴモナーク",
    "ai_rank": 1,
@@ -1704,7 +1736,8 @@
    "ninki_pred": null,
    "odds_pred": null,
    "tags": [
-    "ai1"
+    "ai1",
+    "nerai"
    ],
    "status": "done",
    "rank": 1,
@@ -1712,6 +1745,35 @@
    "odds": 1.3,
    "fuku": 110,
    "tan": 130
+  },
+  {
+   "race_id": "202607040601",
+   "date": "2026-12-20",
+   "place": "中京",
+   "R": 1,
+   "race_name": "サラ系2歳未勝利",
+   "umaban": 9,
+   "name": "ミンコフスキー",
+   "ai_rank": 3,
+   "prob": 0.286,
+   "furi5": 0,
+   "jc": {
+    "n": 64,
+    "rec": [
+     9,
+     4,
+     4,
+     47
+    ],
+    "fuk": 117,
+    "tan": 77
+   },
+   "ninki_pred": null,
+   "odds_pred": null,
+   "tags": [
+    "nerai"
+   ],
+   "status": "pending"
   },
   {
    "race_id": "202607040602",
