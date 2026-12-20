@@ -1386,7 +1386,12 @@
    "tags": [
     "ai1"
    ],
-   "status": "pending"
+   "status": "done",
+   "rank": 9,
+   "ninki": null,
+   "odds": 2.3,
+   "fuku": 0,
+   "tan": 0
   },
   {
    "race_id": "202606050603",
@@ -1415,7 +1420,12 @@
    "tags": [
     "ai1"
    ],
-   "status": "pending"
+   "status": "done",
+   "rank": 7,
+   "ninki": null,
+   "odds": 3.7,
+   "fuku": 0,
+   "tan": 0
   },
   {
    "race_id": "202606050605",
@@ -1444,7 +1454,12 @@
    "tags": [
     "ai1"
    ],
-   "status": "pending"
+   "status": "done",
+   "rank": 1,
+   "ninki": null,
+   "odds": 4.4,
+   "fuku": 170,
+   "tan": 440
   },
   {
    "race_id": "202606050606",
@@ -1473,7 +1488,12 @@
    "tags": [
     "ai1"
    ],
-   "status": "pending"
+   "status": "done",
+   "rank": 1,
+   "ninki": null,
+   "odds": 1.4,
+   "fuku": 110,
+   "tan": 140
   },
   {
    "race_id": "202606050607",
@@ -1502,7 +1522,12 @@
    "tags": [
     "ai1"
    ],
-   "status": "pending"
+   "status": "done",
+   "rank": 3,
+   "ninki": null,
+   "odds": 4.5,
+   "fuku": 130,
+   "tan": 0
   },
   {
    "race_id": "202606050608",
@@ -1762,10 +1787,14 @@
    "ninki_pred": null,
    "odds_pred": null,
    "tags": [
-    "ai1",
-    "nerai"
+    "ai1"
    ],
-   "status": "pending"
+   "status": "done",
+   "rank": 6,
+   "ninki": null,
+   "odds": 2.6,
+   "fuku": 0,
+   "tan": 0
   },
   {
    "race_id": "202607040603",
@@ -1794,7 +1823,12 @@
    "tags": [
     "ai1"
    ],
-   "status": "pending"
+   "status": "done",
+   "rank": 12,
+   "ninki": null,
+   "odds": 2.9,
+   "fuku": 0,
+   "tan": 0
   },
   {
    "race_id": "202607040604",
@@ -1821,10 +1855,14 @@
    "ninki_pred": null,
    "odds_pred": null,
    "tags": [
-    "ai1",
-    "nerai"
+    "ai1"
    ],
-   "status": "pending"
+   "status": "done",
+   "rank": 7,
+   "ninki": null,
+   "odds": 3.7,
+   "fuku": 0,
+   "tan": 0
   },
   {
    "race_id": "202607040605",
@@ -1853,7 +1891,12 @@
    "tags": [
     "ai1"
    ],
-   "status": "pending"
+   "status": "done",
+   "rank": 8,
+   "ninki": null,
+   "odds": 2.8,
+   "fuku": 0,
+   "tan": 0
   },
   {
    "race_id": "202607040606",
@@ -1882,7 +1925,12 @@
    "tags": [
     "ai1"
    ],
-   "status": "pending"
+   "status": "done",
+   "rank": 1,
+   "ninki": null,
+   "odds": 4.3,
+   "fuku": 180,
+   "tan": 430
   },
   {
    "race_id": "202607040607",
@@ -1911,36 +1959,12 @@
    "tags": [
     "ai1"
    ],
-   "status": "pending"
-  },
-  {
-   "race_id": "202607040607",
-   "date": "2026-12-20",
-   "place": "中京",
-   "R": 7,
-   "race_name": "サラ系3歳上500万円以下",
-   "umaban": 14,
-   "name": "インディゴ",
-   "ai_rank": 2,
-   "prob": 0.316,
-   "furi5": 0,
-   "jc": {
-    "n": 52,
-    "rec": [
-     8,
-     7,
-     5,
-     32
-    ],
-    "fuk": 128,
-    "tan": 98
-   },
-   "ninki_pred": null,
-   "odds_pred": null,
-   "tags": [
-    "nerai"
-   ],
-   "status": "pending"
+   "status": "done",
+   "rank": 5,
+   "ninki": null,
+   "odds": 2.8,
+   "fuku": 0,
+   "tan": 0
   },
   {
    "race_id": "202607040608",
@@ -2113,10 +2137,14 @@
    "ninki_pred": null,
    "odds_pred": null,
    "tags": [
-    "ai1",
-    "nerai"
+    "ai1"
    ],
-   "status": "pending"
+   "status": "done",
+   "rank": 1,
+   "ninki": null,
+   "odds": 1.8,
+   "fuku": 110,
+   "tan": 180
   },
   {
    "race_id": "202609050602",
@@ -2145,36 +2173,12 @@
    "tags": [
     "ai1"
    ],
-   "status": "pending"
-  },
-  {
-   "race_id": "202609050603",
-   "date": "2026-12-20",
-   "place": "阪神",
-   "R": 3,
-   "race_name": "サラ系2歳未勝利",
-   "umaban": 8,
-   "name": "トロフィーズ",
-   "ai_rank": 3,
-   "prob": 0.364,
-   "furi5": 0,
-   "jc": {
-    "n": 53,
-    "rec": [
-     4,
-     2,
-     5,
-     42
-    ],
-    "fuk": 169,
-    "tan": 79
-   },
-   "ninki_pred": null,
-   "odds_pred": null,
-   "tags": [
-    "nerai"
-   ],
-   "status": "pending"
+   "status": "done",
+   "rank": 3,
+   "ninki": null,
+   "odds": 2.8,
+   "fuku": 120,
+   "tan": 0
   },
   {
    "race_id": "202609050603",
@@ -2203,7 +2207,12 @@
    "tags": [
     "ai1"
    ],
-   "status": "pending"
+   "status": "done",
+   "rank": 6,
+   "ninki": null,
+   "odds": 1.6,
+   "fuku": 0,
+   "tan": 0
   },
   {
    "race_id": "202609050604",
@@ -2232,36 +2241,12 @@
    "tags": [
     "ai1"
    ],
-   "status": "pending"
-  },
-  {
-   "race_id": "202609050604",
-   "date": "2026-12-20",
-   "place": "阪神",
-   "R": 4,
-   "race_name": "サラ系2歳未勝利",
-   "umaban": 5,
-   "name": "レイデアルマス",
-   "ai_rank": 2,
-   "prob": 0.576,
-   "furi5": 0,
-   "jc": {
-    "n": 101,
-    "rec": [
-     17,
-     16,
-     13,
-     55
-    ],
-    "fuk": 111,
-    "tan": 100
-   },
-   "ninki_pred": null,
-   "odds_pred": null,
-   "tags": [
-    "nerai"
-   ],
-   "status": "pending"
+   "status": "done",
+   "rank": 1,
+   "ninki": null,
+   "odds": 1.6,
+   "fuku": 110,
+   "tan": 160
   },
   {
    "race_id": "202609050605",
@@ -2290,7 +2275,12 @@
    "tags": [
     "ai1"
    ],
-   "status": "pending"
+   "status": "done",
+   "rank": 3,
+   "ninki": null,
+   "odds": 2.0,
+   "fuku": 130,
+   "tan": 0
   },
   {
    "race_id": "202609050606",
@@ -2319,7 +2309,12 @@
    "tags": [
     "ai1"
    ],
-   "status": "pending"
+   "status": "done",
+   "rank": 5,
+   "ninki": null,
+   "odds": 4.3,
+   "fuku": 0,
+   "tan": 0
   },
   {
    "race_id": "202609050607",
@@ -2348,7 +2343,12 @@
    "tags": [
     "ai1"
    ],
-   "status": "pending"
+   "status": "done",
+   "rank": 3,
+   "ninki": null,
+   "odds": 9.6,
+   "fuku": 220,
+   "tan": 0
   },
   {
    "race_id": "202609050608",
