@@ -54,6 +54,7 @@ def main():
         d = YC.parse_result(h, yid)
         if not d.get("payouts") or not d.get("rows"):
             print(f"  {r['place']}{r['R']}R 配当まだ"); continue
+        YB.fill_ninki(d["rows"])          # 結果ページの人気が空のときはオッズ順で補う(狙い目の6番人気以下の判定に使う)
         pay = YB.make_payout(yid, d)
         json.dump(pay, open(os.path.join(tmp, "payout", r["race_id"] + ".json"), "w", encoding="utf-8"), ensure_ascii=False)
         got += 1; print(f"  {r['place']}{r['R']}R 結果あり")
