@@ -251,10 +251,12 @@ async function poll(){try{
   const c=await fetch(`https://api.github.com/repos/${REPO}/commits/main`,{cache:'no-store'});if(!c.ok)return;
   const cj=await c.json();if(cj.sha===sha)return;const first=sha===null;sha=cj.sha;
   const get=p=>fetch(`https://raw.githubusercontent.com/${REPO}/${sha}/${p}`).then(x=>x.ok?x.json():null).catch(()=>null);
-  const [res,led]=await Promise.all([get('results.json'),get('ledger.json')]);if(!res||!led)return;
+  const ls=await fetch(`https://api.github.com/repos/${REPO}/contents/preds?ref=${sha}`).then(x=>x.ok?x.json():[]).catch(()=>[]);
+  const pn=ls.map(f=>f.name).filter(n=>/^\d{4}-\d{2}-\d{2}\.json$/.test(n)).sort().at(-1);
+  const [res,led,prd]=await Promise.all([get('results.json'),get('ledger.json'),pn?get('preds/'+pn):null]);if(!res||!led)return;
   const t=new Date(new Date(cj.commit.committer.date).getTime()+9*3600e3).toISOString();
-  const D={...D0,results:res,ledger:led,built:`${+t.slice(5,7)}/${+t.slice(8,10)} ${t.slice(11,16)}`};
-  if(first&&JSON.stringify(res)===JSON.stringify(D0.results||{})&&JSON.stringify(led)===JSON.stringify(D0.ledger))return;
+  const D={...D0,preds:prd||D0.preds,results:res,ledger:led,built:`${+t.slice(5,7)}/${+t.slice(8,10)} ${t.slice(11,16)}`};
+  if(first&&(!prd||prd.generated===(D0.preds||{}).generated)&&JSON.stringify(res)===JSON.stringify(D0.results||{})&&JSON.stringify(led)===JSON.stringify(D0.ledger))return;
   const y=scrollY;app(D);scrollTo(0,y);
 }catch(e){}}
 poll();setInterval(()=>{if(!document.hidden)poll()},180000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)poll()});})();
