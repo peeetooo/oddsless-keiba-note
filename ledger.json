@@ -2518,10 +2518,12 @@
    "tags": [
     "ai1"
    ],
-   "status": "void",
-   "rank": null,
+   "status": "done",
+   "rank": 11,
    "fuku": 0,
-   "tan": 0
+   "tan": 0,
+   "ninki": 3,
+   "odds": 6.4
   },
   {
    "race_id": "202609050611",
@@ -2550,10 +2552,12 @@
    "tags": [
     "honmei"
    ],
-   "status": "void",
-   "rank": null,
+   "status": "done",
+   "rank": 14,
    "fuku": 0,
-   "tan": 0
+   "tan": 0,
+   "ninki": 10,
+   "odds": 21.6
   },
   {
    "race_id": "202609050612",
@@ -2582,10 +2586,12 @@
    "tags": [
     "ai1"
    ],
-   "status": "void",
-   "rank": null,
+   "status": "done",
+   "rank": 15,
    "fuku": 0,
-   "tan": 0
+   "tan": 0,
+   "ninki": 1,
+   "odds": 4.2
   }
  ]
 }

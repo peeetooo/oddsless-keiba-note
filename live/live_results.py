@@ -52,7 +52,7 @@ def main():
         if YC.EXPECT["result"] not in h:
             print(f"  {r['place']}{r['R']}R まだ結果なし"); continue
         d = YC.parse_result(h, yid)
-        if not d.get("payouts") or not d.get("rows"):
+        if not d.get("payouts") or len(d.get("rows") or []) < len(r["horses"]) - 2:   # 速報は上位5頭だけ → 全着順が出るまで待つ
             print(f"  {r['place']}{r['R']}R 配当まだ"); continue
         YB.fill_ninki(d["rows"])          # 結果ページの人気が空のときはオッズ順で補う(狙い目の6番人気以下の判定に使う)
         pay = YB.make_payout(yid, d)

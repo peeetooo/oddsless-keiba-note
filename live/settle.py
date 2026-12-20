@@ -15,6 +15,17 @@ def pay_of(p, kind, um):
     t = (p.get("payouts") or {}).get(kind) or {}
     return sum(int(y) for n, y in zip(t.get("nums", []), t.get("pays", [])) if str(n) == str(um))
 
+def load_payout(a, rid, RES):
+    """data/payout の配当。無ければ results.json(当日速報で取ったもの)から同じ形を作る"""
+    pp = os.path.join(a.data, "payout", rid + ".json")
+    if os.path.exists(pp):
+        return json.load(open(pp, encoding="utf-8"))
+    x = RES.get(rid)
+    if not x: return None
+    return {"race_id": rid, "finishers": [{"rank": f[0], "umaban": int(u), "ninki": f[1], "odds": f[2]} for u, f in x["fin"].items()],
+            "payouts": {"tansho": {"nums": [n for n, y in x["tan"]], "pays": [y for n, y in x["tan"]]},
+                        "fukusho": {"nums": [n for n, y in x["fuku"]], "pays": [y for n, y in x["fuku"]]}}}
+
 def write_results(a):
     """予想JSONのレースのうち配当が出たものについて、全馬の着順・人気と配当をまとめる"""
     R = json.load(open(a.results, encoding="utf-8")) if os.path.exists(a.results) else {}
@@ -70,12 +81,12 @@ def main():
                           "tags": tags})
                 r.setdefault("status", "pending")
                 rows[k] = r
+    RES = json.load(open(a.results, encoding="utf-8")) if a.results and os.path.exists(a.results) else {}
     n_set = 0; drop = []
     for k, r in rows.items():
-        if r.get("status") != "pending": continue
-        pp = os.path.join(a.data, "payout", r["race_id"] + ".json")
-        if not os.path.exists(pp): continue
-        p = json.load(open(pp, encoding="utf-8"))
+        if r.get("status") not in ("pending", "void"): continue   # 返還も、結果を取り直したら付け直す
+        p = load_payout(a, r["race_id"], RES)
+        if p is None: continue
         fin = {f["umaban"]: f for f in p.get("finishers", [])}
         if not p.get("payouts"): continue
         f = fin.get(r["umaban"])
