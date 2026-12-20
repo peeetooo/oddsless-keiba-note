@@ -1593,7 +1593,10 @@
    "tags": [
     "ai1"
    ],
-   "status": "pending"
+   "status": "void",
+   "rank": null,
+   "fuku": 0,
+   "tan": 0
   },
   {
    "race_id": "202606050610",
@@ -2069,10 +2072,14 @@
    "ninki_pred": null,
    "odds_pred": null,
    "tags": [
-    "ai1",
-    "nerai"
+    "ai1"
    ],
-   "status": "pending"
+   "status": "done",
+   "rank": 2,
+   "ninki": null,
+   "odds": 2.4,
+   "fuku": 120,
+   "tan": 0
   },
   {
    "race_id": "202607040610",
@@ -2464,35 +2471,6 @@
    "place": "阪神",
    "R": 8,
    "race_name": "サラ系3歳上1000万円以下",
-   "umaban": 2,
-   "name": "ミランド",
-   "ai_rank": 3,
-   "prob": 0.346,
-   "furi5": 0,
-   "jc": {
-    "n": 29,
-    "rec": [
-     3,
-     3,
-     2,
-     21
-    ],
-    "fuk": 152,
-    "tan": 344
-   },
-   "ninki_pred": null,
-   "odds_pred": null,
-   "tags": [
-    "nerai"
-   ],
-   "status": "pending"
-  },
-  {
-   "race_id": "202609050608",
-   "date": "2026-12-20",
-   "place": "阪神",
-   "R": 8,
-   "race_name": "サラ系3歳上1000万円以下",
    "umaban": 6,
    "name": "エアアルチーナ",
    "ai_rank": 1,
@@ -2514,36 +2492,12 @@
    "tags": [
     "ai1"
    ],
-   "status": "pending"
-  },
-  {
-   "race_id": "202609050608",
-   "date": "2026-12-20",
-   "place": "阪神",
-   "R": 8,
-   "race_name": "サラ系3歳上1000万円以下",
-   "umaban": 11,
-   "name": "ロードアマルフィ",
-   "ai_rank": 2,
-   "prob": 0.591,
-   "furi5": 0,
-   "jc": {
-    "n": 35,
-    "rec": [
-     5,
-     6,
-     4,
-     20
-    ],
-    "fuk": 213,
-    "tan": 184
-   },
-   "ninki_pred": null,
-   "odds_pred": null,
-   "tags": [
-    "nerai"
-   ],
-   "status": "pending"
+   "status": "done",
+   "rank": 1,
+   "ninki": null,
+   "odds": 1.8,
+   "fuku": 110,
+   "tan": 180
   },
   {
    "race_id": "202609050609",
