@@ -1,9 +1,11 @@
-# 土日のレース中、終わったレースの着順・配当を10分おきにページへ反映する (live/live_results.py)
+# 土日のレース中、10分おきに当日のオッズと、終わったレースの着順・配当をページへ反映する (live/live_results.py)
+# GitHub の定期実行は遅れたり間引かれたりするので、1回の実行の中で 17:15 まで10分おきに回す(1回は最長6時間なので途中で引き継ぐ)
 name: live-results
 on:
   schedule:
-    - cron: "*/10 0-7 * * 0,6"   # JST 土日 9:00〜16:50
-    - cron: "5 8 * * 0,6"        # JST 17:05
+    - cron: "45 23 * * 5,6"   # JST 土日 8:45 開始
+    - cron: "40 4 * * 0,6"    # JST 13:40 (前の回が終わったら引き継ぎ)
+    - cron: "10 7 * * 0,6"    # JST 16:10 (予備)
   workflow_dispatch:
 permissions:
   contents: write
@@ -13,7 +15,7 @@ concurrency:
 jobs:
   live:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 355
     steps:
       - uses: actions/checkout@v4
         with:
@@ -21,17 +23,23 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: 結果を取り込んで push
+      - name: 10分おきに取り込んで push
         run: |
           git config user.name keiba-bot
           git config user.email keiba-bot@users.noreply.github.com
-          for i in 1 2 3; do
-            git fetch -q origin main && git reset -q --hard origin/main
-            python -X utf8 live/live_results.py
-            git add -A
-            if git diff --cached --quiet; then echo "変更なし"; exit 0; fi
-            git commit -qm "レース結果を反映 ($(TZ=Asia/Tokyo date '+%m/%d %H:%M'))"
-            if git push -q origin HEAD:main; then exit 0; fi
-            sleep 20
+          start=$(date +%s)
+          end=$(TZ=Asia/Tokyo date -d 'today 17:15' +%s)
+          [ $((start + 340*60)) -lt $end ] && end=$((start + 340*60))
+          while :; do
+            for i in 1 2 3; do
+              git fetch -q origin main && git reset -q --hard origin/main
+              python -X utf8 live/live_results.py || true
+              git add -A
+              if git diff --cached --quiet; then echo "変更なし"; break; fi
+              git commit -qm "当日のオッズ・結果を反映 ($(TZ=Asia/Tokyo date '+%m/%d %H:%M'))"
+              if git push -q origin HEAD:main; then break; fi
+              sleep 20
+            done
+            [ $(( $(date +%s) + 600 )) -ge $end ] && break
+            sleep 600
           done
-          exit 1

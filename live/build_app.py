@@ -19,12 +19,13 @@ BACKTEST = [
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--preds"); ap.add_argument("--ledger"); ap.add_argument("--out", required=True); ap.add_argument("--note"); ap.add_argument("--results")
+    ap.add_argument("--preds"); ap.add_argument("--ledger"); ap.add_argument("--out", required=True); ap.add_argument("--note"); ap.add_argument("--results"); ap.add_argument("--odds")
     a = ap.parse_args()
     D = {"preds": json.load(open(a.preds, encoding="utf-8")) if a.preds else None,
          "ledger": json.load(open(a.ledger, encoding="utf-8")) if a.ledger and os.path.exists(a.ledger) else {"rows": []},
          "results": json.load(open(a.results, encoding="utf-8")) if a.results and os.path.exists(a.results) else {},
          "built": datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=9))).strftime("%m/%d %H:%M"),
+         "odds": json.load(open(a.odds, encoding="utf-8")) if a.odds and os.path.exists(a.odds) else {},
          "note": a.note, "backtest": [[b[0], f"{b[1]:,}", "-" if b[2] is None else b[2], b[3], "-" if b[4] is None else b[4]] for b in BACKTEST]}
     s = json.dumps(D, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
     html = open(os.path.join(HERE, "app_template.html"), encoding="utf-8").read().replace("/*DATA*/", s)

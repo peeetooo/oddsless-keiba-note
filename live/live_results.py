@@ -33,7 +33,10 @@ def main():
         if a.all or now >= st + datetime.timedelta(minutes=3):
             todo.append(r)
     print(f"{os.path.basename(pf)} {day}: 確認するレース {len(todo)}")
-    if not todo: return
+    n_odds = update_odds(P, R, day, now)
+    if not todo:
+        if n_odds: build(pf, rpath)
+        return
     tmp = tempfile.mkdtemp(); os.makedirs(os.path.join(tmp, "payout"))
     got = 0
     for i, r in enumerate(todo):
@@ -54,12 +57,47 @@ def main():
         pay = YB.make_payout(yid, d)
         json.dump(pay, open(os.path.join(tmp, "payout", r["race_id"] + ".json"), "w", encoding="utf-8"), ensure_ascii=False)
         got += 1; print(f"  {r['place']}{r['R']}R 結果あり")
-    if not got: return
-    py = sys.executable
-    led = os.path.join(REPO, "ledger.json")
-    subprocess.run([py, "-X", "utf8", os.path.join(HERE, "settle.py"), "--data", tmp, "--preds", pf, "--ledger", led, "--results", rpath], check=True)
-    subprocess.run([py, "-X", "utf8", os.path.join(HERE, "build_app.py"), "--preds", pf, "--ledger", led, "--results", rpath,
-                    "--out", os.path.join(REPO, "index.html")], check=True)
+    if got:
+        subprocess.run([sys.executable, "-X", "utf8", os.path.join(HERE, "settle.py"), "--data", tmp, "--preds", pf,
+                        "--ledger", os.path.join(REPO, "ledger.json"), "--results", rpath], check=True)
+    if got or n_odds: build(pf, rpath)
+
+
+def build(pf, rpath):
+    subprocess.run([sys.executable, "-X", "utf8", os.path.join(HERE, "build_app.py"), "--preds", pf, "--ledger", os.path.join(REPO, "ledger.json"),
+                    "--results", rpath, "--odds", os.path.join(REPO, "odds.json"), "--out", os.path.join(REPO, "index.html")], check=True)
+
+
+def update_odds(P, R, day, now):
+    """当日のオッズ・人気を出馬表ページから取り、odds.json に置く(表示と「6番人気以下」の確認用。AIには使わない)。
+    発走90分前〜発走のレースは毎回、それより先のレースは1時間に1回だけ取り直す"""
+    opath = os.path.join(REPO, "odds.json")
+    O = json.load(open(opath, encoding="utf-8")) if os.path.exists(opath) else {}
+    if O.get("day") != day: O = {"day": day, "races": {}}
+    n = 0
+    for r in P["races"]:
+        if r["date"] != day or r["race_id"] in R: continue
+        m = re.search(r"(\d{1,2}):(\d{2})", r.get("start") or "")
+        st = now.replace(hour=int(m.group(1)), minute=int(m.group(2)), second=0) if m else now
+        if now > st + datetime.timedelta(minutes=5): continue        # 発走後は結果待ち
+        prev = O["races"].get(r["race_id"], {}).get("t")
+        age = (now - datetime.datetime.fromisoformat(prev)).total_seconds() / 60 if prev else 1e9
+        if not (st - now <= datetime.timedelta(minutes=90) or age >= 60): continue
+        time.sleep(2 + random.random())
+        try:
+            req = urllib.request.Request(YC.BASE + f"/keiba/race/denma/{r['race_id'][2:]}", headers=YC.UA)
+            h = urllib.request.urlopen(req, timeout=30).read().decode("utf-8", errors="replace")
+        except Exception as e:
+            print(f"  {r['place']}{r['R']}R オッズ取得失敗: {e}"); continue
+        d = YC.parse_denma(h, r["race_id"][2:])
+        o = {str(x["umaban"]): [x.get("ninki"), x.get("odds")] for x in d.get("rows", []) if x.get("odds")}
+        if not o: continue
+        O["races"][r["race_id"]] = {"t": now.isoformat(timespec="minutes"), "o": o}; n += 1
+    if n:
+        O["updated"] = now.strftime("%H:%M")
+        json.dump(O, open(opath, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
+        print(f"  オッズ更新 {n}レース")
+    return n
 
 
 if __name__ == "__main__":
