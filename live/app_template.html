@@ -174,7 +174,7 @@ const st={day:null,place:null,rid:null,lf:'honmei'};
 try{Object.assign(st,JSON.parse(localStorage.getItem('oddsless-ui')||'{}'))}catch(e){}
 const save=()=>{try{localStorage.setItem('oddsless-ui',JSON.stringify(st))}catch(e){}};
 
-$('sub').textContent=D.preds?`${D.preds.generated} 更新 ・ 学習${D.preds.train_races.toLocaleString()}レース(${D.preds.train_to}まで)`+(D.note?' ・ '+D.note:''):'予想はまだありません';
+$('sub').textContent=D.preds?`${D.preds.generated} 更新 ・ 学習${D.preds.train_races.toLocaleString()}レース(${D.preds.train_to}まで)`+(D.built&&Object.keys(RS).length?` ・ 結果 ${D.built} 更新`:'')+(D.note?' ・ '+D.note:''):'予想はまだありません';
 
 /* 今週の本命 */
 const hon=[];races.forEach(r=>r.horses.forEach(h=>{if(h.furi5>=2)hon.push({r,h})}));
@@ -191,6 +191,7 @@ $('stat').innerHTML=`<h2>本命の成績(複勝)</h2><div class="big">${H.n?pct(
 
 /* 予想 */
 const days=[...new Set(races.map(r=>r.date))].sort();
+{const td=new Date(Date.now()+9*3600e3).toISOString().slice(0,10);if(days.includes(td)&&st.day!==td){st.day=td;st.place=null;st.rid=null}}
 function chips(el,items,cur,cb){el.innerHTML=items.map(([v,l])=>`<button class="chip" aria-pressed="${v===cur}" data-v="${esc(v)}">${l}</button>`).join('');el.querySelectorAll('button').forEach(b=>b.onclick=()=>cb(b.dataset.v))}
 function render(){
   if(!races.length){$('card').innerHTML='<div class="empty">今週の予想はまだありません。金曜の夕方に出馬表を取り込みます。</div>';return}

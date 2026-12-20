@@ -1,7 +1,7 @@
 """build_app.py - 予想JSON・記録JSONをテンプレートに埋め込んで1枚のHTMLにする
   python build_app.py --preds preds/2026-12-19_20.json --ledger ledger.json --out app/index.html
 """
-import argparse, json, os
+import argparse, json, os, datetime
 HERE = os.path.dirname(os.path.abspath(__file__))
 
 # 過去の検証(統合・不利+傾向版、ウォークフォワード、2024-12〜2026-12-12 4,325R)。頭数,3着内率,複勝,単勝
@@ -24,6 +24,7 @@ def main():
     D = {"preds": json.load(open(a.preds, encoding="utf-8")) if a.preds else None,
          "ledger": json.load(open(a.ledger, encoding="utf-8")) if a.ledger and os.path.exists(a.ledger) else {"rows": []},
          "results": json.load(open(a.results, encoding="utf-8")) if a.results and os.path.exists(a.results) else {},
+         "built": datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=9))).strftime("%m/%d %H:%M"),
          "note": a.note, "backtest": [[b[0], f"{b[1]:,}", "-" if b[2] is None else b[2], b[3], "-" if b[4] is None else b[4]] for b in BACKTEST]}
     s = json.dumps(D, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
     html = open(os.path.join(HERE, "app_template.html"), encoding="utf-8").read().replace("/*DATA*/", s)

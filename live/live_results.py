@@ -6,7 +6,7 @@ GitHub Actions(.github/workflows/live.yml)から土日の9:00〜17:05に10分お
 settle.py / build_app.py / app_template.html は毎週のクラウド実行がこのフォルダに最新版をコピーする。
   python live/live_results.py [--date YYYY-MM-DD]
 """
-import sys, os, json, glob, time, random, datetime, tempfile, subprocess, argparse, urllib.request
+import sys, os, re, json, glob, time, random, datetime, tempfile, subprocess, argparse, urllib.request
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
@@ -28,11 +28,8 @@ def main():
     todo = []
     for r in P["races"]:
         if r["date"] != day or r["race_id"] in R: continue
-        try:
-            hh, mm = map(int, (r.get("start") or "0:00").split(":"))
-            st = datetime.datetime.fromisoformat(r["date"]).replace(hour=hh, minute=mm, tzinfo=JST)
-        except ValueError:
-            st = now
+        m = re.search(r"(\d{1,2}):(\d{2})", r.get("start") or "")   # "9:40発" のような表記もある
+        st = datetime.datetime.fromisoformat(r["date"]).replace(hour=int(m.group(1)), minute=int(m.group(2)), tzinfo=JST) if m else now - datetime.timedelta(hours=1)
         if a.all or now >= st + datetime.timedelta(minutes=3):
             todo.append(r)
     print(f"{os.path.basename(pf)} {day}: 確認するレース {len(todo)}")
