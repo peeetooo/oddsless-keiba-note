@@ -2682,7 +2682,10 @@
    "tags": [
     "ai1"
    ],
-   "status": "pending"
+   "status": "void",
+   "rank": null,
+   "fuku": 0,
+   "tan": 0
   },
   {
    "race_id": "202609050611",
@@ -2711,7 +2714,10 @@
    "tags": [
     "honmei"
    ],
-   "status": "pending"
+   "status": "void",
+   "rank": null,
+   "fuku": 0,
+   "tan": 0
   },
   {
    "race_id": "202609050612",
