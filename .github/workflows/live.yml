@@ -1,0 +1,37 @@
+# 土日のレース中、終わったレースの着順・配当を10分おきにページへ反映する (live/live_results.py)
+name: live-results
+on:
+  schedule:
+    - cron: "*/10 0-7 * * 0,6"   # JST 土日 9:00〜16:50
+    - cron: "5 8 * * 0,6"        # JST 17:05
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: live-results
+  cancel-in-progress: false
+jobs:
+  live:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: 結果を取り込んで push
+        run: |
+          git config user.name keiba-bot
+          git config user.email keiba-bot@users.noreply.github.com
+          for i in 1 2 3; do
+            git fetch -q origin main && git reset -q --hard origin/main
+            python -X utf8 live/live_results.py
+            git add -A
+            if git diff --cached --quiet; then echo "変更なし"; exit 0; fi
+            git commit -qm "レース結果を反映 ($(TZ=Asia/Tokyo date '+%m/%d %H:%M'))"
+            if git push -q origin HEAD:main; then exit 0; fi
+            sleep 20
+          done
+          exit 1

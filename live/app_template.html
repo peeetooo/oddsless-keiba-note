@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>オッズ無視AI 予想ノート</title>
+<meta name="claude:search" content="中央競馬の週末レースを、オッズを使わないAIで予想した出馬表と、その買い目の成績記録を見るページ。レースごとにAI順位・3着内確率・根拠を並べ、過去に不利を受けた馬に印をつけ、複勝・単勝の回収率を累計で表示する。競馬新聞の予想欄や収支ノートのような見た目。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f6f4ee,#0f1612);--card:light-dark(#fff,#16201a);--ink:light-dark(#16201a,#e9efe9);--sub:light-dark(#5b665e,#9fb0a4);--line:light-dark(#dcdfd6,#2a372e);--turf:#0e5a36;--turf2:light-dark(#e3efe7,#1b2c22);--gold:#f2b705;--red:#c8102e;--up:light-dark(#0e5a36,#6fd39b);--down:light-dark(#b23a2e,#ff8f80)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "Zen Kaku Gothic New","Hiragino Sans","Yu Gothic",sans-serif;overflow-x:clip}
+.band{padding-block:clamp(20px,3vw,40px);padding-inline:max(4vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+header{background:var(--turf);color:#fff}
+header h1{font-size:clamp(30px,5vw,48px);line-height:1.05;margin:0 0 6px;font-weight:900}
+header p{margin:0;color:#cfe5d7}
+.hero{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:20px;margin-top:20px}
+@media(max-width:760px){.hero{grid-template-columns:minmax(0,1fr)}}
+.picks{background:#fff;color:#16201a;border-radius:10px;padding:14px 16px}
+.picks h2,.stat h2{font-size:17px;margin:0 0 8px}
+.pick{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;padding:8px 0;border-top:1px solid #e5e8e1;cursor:pointer}
+.pick:first-of-type{border-top:0}
+.pick b{font-size:17px}
+.pick small{color:#5b665e;display:block}
+.star{display:inline-grid;place-items:center;background:var(--gold);color:#16201a;font-weight:900;border-radius:6px;padding:0 7px;height:24px;font-size:13px;white-space:nowrap}
+.stat{background:#0a4229;border-radius:10px;padding:14px 16px}
+.big{font-size:clamp(40px,7vw,60px);font-weight:900;line-height:1}
+.kv{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:10px}
+.kv div{background:#0e5a36;border-radius:8px;padding:8px 10px}
+.kv span{display:block;font-size:13px;color:#cfe5d7}
+.kv strong{font-size:24px}
+.note{font-size:13px;color:var(--sub)}
+header .note{color:#cfe5d7}.picks .note{color:#5b665e}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;gap:4px;padding-inline:max(4vw,16px);overflow-x:auto}
+nav button{font:inherit;font-weight:700;background:none;border:0;color:var(--sub);padding:12px 14px;min-height:48px;border-bottom:3px solid transparent;cursor:pointer;white-space:nowrap}
+nav button[aria-selected=true]{color:var(--ink);border-color:var(--turf)}
+button:focus-visible,.chip:focus-visible,.pick:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
+.chip{font:inherit;font-size:15px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:8px 14px;min-height:44px;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--turf);border-color:var(--turf);color:#fff}
+.chip .star{height:20px;font-size:12px;margin-left:4px}
+.rh{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px;margin:8px 0 10px}
+.rh h3{font-size:clamp(22px,3vw,30px);margin:0;line-height:1.1}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;background:var(--card)}
+th,td{padding:8px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{font-size:13px;color:var(--sub);font-weight:700;white-space:nowrap}
+td.n{text-align:right;white-space:nowrap}
+.um{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:5px;font-weight:900;border:1px solid #999}
+.w1{background:#fff;color:#000}.w2{background:#222;color:#fff}.w3{background:#d7262e;color:#fff}.w4{background:#1f5fbf;color:#fff}.w5{background:#f5d000;color:#000}.w6{background:#18904a;color:#fff}.w7{background:#f08a00;color:#000}.w8{background:#f49ac1;color:#000}
+.bar{height:8px;background:var(--turf2);border-radius:4px;margin-top:4px;width:90px}
+.bar i{display:block;height:100%;background:var(--turf);border-radius:4px}
+.rk{font-weight:900;font-size:18px}
+.why{font-size:13px;line-height:1.45}
+.why .p{color:var(--up)}.why .m{color:var(--down)}
+.hl{background:var(--card);border:1px solid var(--line);border-radius:10px}
+.hrow{display:grid;grid-template-columns:34px 38px minmax(0,1.4fr) 100px minmax(0,1.6fr) 64px;gap:4px 10px;align-items:start;padding:10px 12px;border-top:1px solid var(--line)}
+.hrow:first-child{border-top:0}
+.hhead{font-size:13px;color:var(--sub);font-weight:700;padding-block:8px}
+.pr{font-weight:700;white-space:nowrap}
+.why span{display:block}
+.nk{text-align:right;white-space:nowrap;font-size:14px}.nk small{display:block;color:var(--sub)}
+.hrow.hon{background:light-dark(#fff6d6,#2b2710)}
+.nerai{display:inline-block;font-size:12px;font-weight:700;padding:1px 6px;border-radius:6px;background:light-dark(#e3f0ff,#13284a);color:light-dark(#0b4a9e,#9cc7ff)}
+@media(max-width:700px){.hhead{display:none}.hrow{grid-template-columns:30px 34px minmax(0,1fr) 70px}.hrow .why{grid-column:3/5;font-size:13px}.hrow .why span{display:inline;margin-right:8px}.pr{grid-column:4;grid-row:1}.nk{grid-column:4;grid-row:1;margin-top:34px;text-align:left;font-size:13px}.nk small{display:inline;margin-left:4px}}
+details{margin-top:4px;font-size:13px}
+summary{cursor:pointer;color:var(--sub)}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin-bottom:18px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px}
+.box span{font-size:13px;color:var(--sub);display:block}
+.box strong{font-size:34px;font-weight:900;line-height:1.1}
+.box em{display:block;font-style:normal;font-size:13px;color:var(--sub)}
+.good{color:var(--up)}.bad{color:var(--down)}
+.how{background:var(--card);border:1px solid var(--line);border-left:6px solid var(--gold);border-radius:10px;padding:14px 16px;margin-bottom:18px}
+.how h2{font-size:20px;margin:0 0 6px}
+.how ul{margin:8px 0 0;padding-left:1.2em}
+.how li{margin:4px 0}
+.fin{display:inline-grid;place-items:center;min-width:46px;height:26px;padding:0 6px;border-radius:6px;font-weight:900;font-size:14px;background:var(--turf2);color:var(--ink);white-space:nowrap;vertical-align:middle}
+.fin.f1{background:var(--gold);color:#16201a}.fin.f2{background:#c9ced6;color:#16201a}.fin.f3{background:#d79a62;color:#16201a}.fin.fx{background:none;border:1px dashed var(--line);color:var(--sub)}
+.pay{font-size:13px;font-weight:700;color:var(--up);margin-left:6px;white-space:nowrap}
+.hrow.top3{box-shadow:inset 5px 0 0 var(--gold)}
+.res{background:var(--card);border:1px solid var(--line);border-left:6px solid var(--turf);border-radius:10px;padding:12px 14px;margin:0 0 12px}
+.res h4{margin:0 0 6px;font-size:17px}
+.res ol{margin:0 0 6px;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:6px 16px}
+.res .pays{font-size:14px;color:var(--sub)}.res .pays b{color:var(--ink)}
+.res .ev{margin-top:6px;font-size:14px}
+.dsum{background:var(--turf2);border-radius:10px;padding:10px 14px;margin:0 0 12px;font-size:14px}
+.dsum b{font-size:16px}
+.chip .ok{font-size:12px;margin-left:4px;color:var(--up);font-weight:900}.chip[aria-pressed=true] .ok{color:#fff}
+.pickres{text-align:right;font-size:13px;white-space:nowrap}
+.empty{background:var(--card);border:1px dashed var(--line);border-radius:10px;padding:18px;color:var(--sub)}
+h2.sec{font-size:22px;margin:22px 0 10px}
+.bt td:first-child{white-space:normal}
+#curve{width:100%;height:220px;display:block;background:var(--card);border:1px solid var(--line);border-radius:10px}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--sub)}.stack td:empty{display:none}.bar{width:70px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="band"><div class="wrap">
+  <h1>オッズ無視AI 予想ノート</h1>
+  <p id="sub">オッズも人気も見ないAIの予想と、本命の買い目の成績</p>
+  <p><a href="nar.html" style="color:#fff">地方競馬(南関東)版へ</a></p>
+  <div class="hero">
+    <div class="picks" id="picks"><h2>今週の本命 ★不利2回以上</h2></div>
+    <div class="stat" id="stat"><h2>本命の成績(複勝)</h2></div>
+  </div>
+</div></header>
+<nav><div class="wrap" role="tablist">
+  <button role="tab" id="t-yoso" aria-selected="true">予想</button>
+  <button role="tab" id="t-kiroku" aria-selected="false">記録</button>
+  <button role="tab" id="t-setsumei" aria-selected="false">しくみ</button>
+</div></nav>
+<main class="band"><div class="wrap">
+  <section id="v-yoso">
+    <div class="how">
+      <h2>おすすめの買い方: 本命だけを、複勝と単勝で同じ額ずつ</h2>
+      <div>★の本命(直近5走で不利を2回以上受けた馬)を、人気やAI順位に関係なく全部、複勝と単勝を同額で買います。検証(約4,300レース、本命243頭)では複勝111%・単勝146%で、試した買い方の中で100%を超えたのはこれだけでした。</div>
+      <ul>
+        <li>AI上位で絞らない: 本命のうちAI6位以下は複勝130%、AI上位に絞ると人気馬ばかりになり回収率が下がりました。</li>
+        <li>AI1位をそのまま買うのは見送り: 検証でも実戦でも回収率は70〜80%です。AI順位と根拠は検討の参考に。</li>
+        <li>本命は週に数頭しか出ず、結果の上下が大きいので、1点100〜数百円の少額で続けながら記録を見ていきます。</li>
+      </ul>
+    </div>
+    <div class="chips" id="days"></div>
+    <div class="chips" id="places"></div>
+    <div class="chips" id="races"></div>
+    <div id="card"></div>
+  </section>
+  <section id="v-kiroku" hidden>
+    <div class="grid2" id="sum"></div>
+    <h2 class="sec">本命(複勝100円)の収支の推移</h2>
+    <svg id="curve" role="img" aria-label="本命の累計収支"></svg>
+    <h2 class="sec">記録した馬</h2>
+    <div class="chips" id="lf"></div>
+    <div id="ledger"></div>
+  </section>
+  <section id="v-setsumei" hidden>
+    <h2 class="sec">本命は「直近5走で2回以上、不利を受けた馬」</h2>
+    <p>JRA公式の「競走中の出来事等」で、他馬の斜行などの<b>被害馬</b>として載ったレースが、直近5走のうち2回以上ある馬を本命にします。何度も不利で負けている馬は実力より人気が下がりがちで、過去2年の検証ではそこに配当の歪みがありました。複勝・単勝を各100円で記録します。</p>
+    <p>AI(統合モデル)は、5場6,484レースの過去走・騎手・血統・追い切り・不利・コース傾向から3着内に入る確率を出します。オッズ・人気・過去走の人気は一切入れていません。表の「人気」は出馬表の時点の参考で、予想には使っていません。AIの順位だけで買うと回収率は80%前後なので、順位と根拠は検討材料として見てください。</p>
+    <h2 class="sec">騎手の狙い目(騎手×コース)</h2>
+    <p>騎手ごとに、同じ競馬場・芝ダート・距離での2024年1月からの成績と、複勝・単勝の回収率を出します(予想する日の前日までの集計)。そのコースで<b>20回以上乗って複勝回収率100%以上</b>の騎手が乗る馬に「騎手◎狙い目」を付けます。回収率は配当から出す数字なので、AIの計算には入れず、表示と買い条件だけに使います。</p>
+    <p>検証(2025年7月〜2026年12月、ウォークフォワード): 狙い目の馬は全体で4,541頭、複勝84%・単勝110%(全馬は複勝70%・単勝74%)。単勝は大穴の数発が大きく、確実とは言えません。このうち<b>AI3位以内かつ6番人気以下</b>は122頭で複勝102%・単勝135%、前半・後半どちらも100%超えでした。頭数が少ないので「参考」として複勝・単勝各100円で記録していきます。</p>
+    <h2 class="sec">過去の検証(2024年12月〜2026年12月12日、4,325レース)</h2>
+    <div class="scroll"><table class="bt" id="bt"><thead><tr><th>買い方</th><th>頭数</th><th>3着内率</th><th>複勝回収率</th><th>単勝回収率</th></tr></thead><tbody></tbody></table></div>
+    <p class="note">複勝111%の90%区間は84〜143%。年120頭ほどしか出ないので、記録を重ねて本当に続くかを見ていきます。AI順位で絞ると的中率は上がりますが、人気馬が増えて回収率は下がりました。</p>
+    <h2 class="sec">毎週の流れ</h2>
+    <p>金曜の夕方に土日の出馬表と追い切りを取り込んで予想を更新し、土日はレースが終わるたびに(10分おきに確認)着順と配当を取り込んで、予想の横に結果を出します。夕方にもう一度まとめて取り込みます。月曜にもう一度、結果・配当・JRAの不利情報を取り込んで記録を確定します。出走取消・除外は返還として集計から外します。</p>
+  </section>
+</div></main>
+<script id="data" type="application/json">/*DATA*/</script>
+<script>
+{
+const D=JSON.parse(document.getElementById('data').textContent);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=id=>document.getElementById(id);
+const races=(D.preds&&D.preds.races)||[];
+const rows=(D.ledger&&D.ledger.rows)||[];
+const RS=D.results||{};
+const fin=(rid,um)=>{const x=RS[rid];if(!x)return undefined;const f=x.fin[String(um)];return f?{rank:f[0],ninki:f[1],odds:f[2]}:null};
+const payOf=(rid,kind,um)=>{const x=RS[rid];if(!x)return 0;const t=(x[kind]||[]).find(p=>p[0]===String(um));return t?t[1]:0};
+const yen=v=>Number(v).toLocaleString()+'円';
+const finTag=(rid,um,withPay=true)=>{const f=fin(rid,um);if(f===undefined)return '';if(f===null||f.rank==null)return '<span class="fin fx">取消・中止</span>';const fk=payOf(rid,'fuku',um),tn=payOf(rid,'tan',um);return `<span class="fin ${f.rank<=3?'f'+f.rank:''}">${esc(f.rank)}着</span>`+(withPay&&fk?`<span class="pay">複${yen(fk)}${tn?' 単'+yen(tn):''}</span>`:'')};
+const md=s=>{const [y,m,d]=s.split('-').map(Number);const w='日月火水木金土'[new Date(y,m-1,d).getDay()];return `${m}/${d}(${w})`};
+const pct=(a,b)=>b?Math.round(a/b):0;
+const st={day:null,place:null,rid:null,lf:'honmei'};
+try{Object.assign(st,JSON.parse(localStorage.getItem('oddsless-ui')||'{}'))}catch(e){}
+const save=()=>{try{localStorage.setItem('oddsless-ui',JSON.stringify(st))}catch(e){}};
+
+$('sub').textContent=D.preds?`${D.preds.generated} 更新 ・ 学習${D.preds.train_races.toLocaleString()}レース(${D.preds.train_to}まで)`+(D.note?' ・ '+D.note:''):'予想はまだありません';
+
+/* 今週の本命 */
+const hon=[];races.forEach(r=>r.horses.forEach(h=>{if(h.furi5>=2)hon.push({r,h})}));
+$('picks').innerHTML='<h2>今週の本命 ★不利2回以上</h2>'+(hon.length?hon.map(({r,h})=>`<div class="pick" tabindex="0" data-rid="${esc(r.race_id)}"><span class="um w${esc(h.waku)}">${esc(h.umaban)}</span><div><b>${esc(h.name)}</b><small>${esc(md(r.date))} ${esc(r.place)}${esc(r.R)}R ${esc(r.name)} ・ AI${esc(h.ai_rank)}位 ・ 不利${esc(h.furi5)}回</small></div>${RS[r.race_id]?`<span class="pickres">${finTag(r.race_id,h.umaban)||''}${payOf(r.race_id,'fuku',h.umaban)?'':'<br>外れ'}</span>`:'<span class="star">複勝・単勝</span>'}</div>`).join(''):'<p class="note">今週の出馬表に該当馬はいません</p>');
+const nr=[];races.forEach(r=>r.horses.forEach(h=>{if(h.nerai&&h.ai_rank<=3&&(!h.ninki||+h.ninki>=6))nr.push({r,h})}));
+if(nr.length)$('picks').innerHTML+='<h2 style="margin-top:14px">騎手の狙い目(穴) 参考</h2>'+nr.map(({r,h})=>`<div class="pick" tabindex="0" data-rid="${esc(r.race_id)}"><span class="um w${esc(h.waku)}">${esc(h.umaban)}</span><div><b>${esc(h.name)}</b><small>${esc(md(r.date))} ${esc(r.place)}${esc(r.R)}R ・ ${esc(h.jockey)} このコース${esc(h.jc.n)}戦 複回収${esc(h.jc.fuk)}% ・ AI${esc(h.ai_rank)}位 ・ ${h.ninki?esc(h.ninki)+'人気':'人気は当日確認(6番人気以下なら)'}</small></div>${RS[r.race_id]?`<span class="pickres">${finTag(r.race_id,h.umaban)}${payOf(r.race_id,'fuku',h.umaban)?'':'<br>外れ'}</span>`:'<span class="nerai">騎手◎</span>'}</div>`).join('');
+document.querySelectorAll('.pick').forEach(p=>{const go=()=>{const r=races.find(x=>x.race_id===p.dataset.rid);st.day=r.date;st.place=r.place;st.rid=r.race_id;tab('yoso');render();$('card').scrollIntoView({behavior:'smooth'})};p.onclick=go;p.onkeydown=e=>{if(e.key==='Enter')go()}});
+
+/* 成績 */
+const done=rows.filter(r=>r.status==='done');
+const agg=f=>{const s=done.filter(f);return{n:s.length,hit:s.filter(r=>r.fuku>0).length,fk:s.reduce((a,r)=>a+r.fuku,0),tn:s.reduce((a,r)=>a+r.tan,0),thit:s.filter(r=>r.tan>0).length}};
+const H=agg(r=>r.tags.includes('honmei'));
+$('stat').innerHTML=`<h2>本命の成績(複勝)</h2><div class="big">${H.n?pct(H.fk,H.n)+'%':'—'}</div><span class="note">${H.n?`${H.n}頭・的中${H.hit}`:'記録はこれから'} ・ 過去の検証は111%</span><div class="kv"><div><span>単勝回収率</span><strong>${H.n?pct(H.tn,H.n)+'%':'—'}</strong></div><div><span>収支(各100円)</span><strong>${H.n?((H.fk+H.tn-H.n*200)>=0?'+':'')+(H.fk+H.tn-H.n*200).toLocaleString()+'円':'—'}</strong></div></div>`;
+
+/* 予想 */
+const days=[...new Set(races.map(r=>r.date))].sort();
+function chips(el,items,cur,cb){el.innerHTML=items.map(([v,l])=>`<button class="chip" aria-pressed="${v===cur}" data-v="${esc(v)}">${l}</button>`).join('');el.querySelectorAll('button').forEach(b=>b.onclick=()=>cb(b.dataset.v))}
+function render(){
+  if(!races.length){$('card').innerHTML='<div class="empty">今週の予想はまだありません。金曜の夕方に出馬表を取り込みます。</div>';return}
+  if(!days.includes(st.day))st.day=days[0];
+  const dr=races.filter(r=>r.date===st.day);
+  const pls=[...new Set(dr.map(r=>r.place))];
+  if(!pls.includes(st.place))st.place=pls[0];
+  const pr=dr.filter(r=>r.place===st.place).sort((a,b)=>a.R-b.R);
+  if(!pr.find(r=>r.race_id===st.rid))st.rid=pr[0].race_id;
+  chips($('days'),days.map(d=>[d,esc(md(d))]),st.day,v=>{st.day=v;render()});
+  chips($('places'),pls.map(p=>[p,esc(p)]),st.place,v=>{st.place=v;render()});
+  chips($('races'),pr.map(r=>[r.race_id,`${r.R}R`+(r.horses.some(h=>h.furi5>=2)?'<span class="star">★</span>':'')+(RS[r.race_id]?'<span class="ok" title="結果あり">済</span>':'')]),st.rid,v=>{st.rid=v;render()});
+  const r=races.find(x=>x.race_id===st.rid);save();
+  const dsum=(()=>{const fr=dr.filter(x=>RS[x.race_id]);if(!fr.length)return `<div class="dsum">${esc(md(st.day))}の結果は、各レースの発走から10〜20分ほどで入ります。</div>`;
+    const a1=fr.map(x=>x.horses.find(h=>h.ai_rank===1)).filter(Boolean);const fr1=fr.filter(x=>x.horses.some(h=>h.ai_rank===1));
+    const a1in=fr1.filter((x,i)=>{const f=fin(x.race_id,a1[i].umaban);return f&&f.rank&&f.rank<=3}).length,a1fk=fr1.reduce((s,x,i)=>s+payOf(x.race_id,'fuku',a1[i].umaban),0);
+    const hs=[];fr.forEach(x=>x.horses.forEach(h=>{if(h.furi5>=2)hs.push([x,h])}));const hin=hs.filter(([x,h])=>{const f=fin(x.race_id,h.umaban);return f&&f.rank&&f.rank<=3}).length;
+    const hfk=hs.reduce((s,[x,h])=>s+payOf(x.race_id,'fuku',h.umaban),0),htn=hs.reduce((s,[x,h])=>s+payOf(x.race_id,'tan',h.umaban),0);
+    return `<div class="dsum"><b>${esc(md(st.day))}の結果</b>(${fr.length}/${dr.length}レース確定) ・ AI1位: 3着内 ${a1in}/${fr1.length}頭、複勝回収 ${pct(a1fk,fr1.length)}%`+(hs.length?` ・ ★本命: 3着内 ${hin}/${hs.length}頭、複勝${pct(hfk,hs.length)}%・単勝${pct(htn,hs.length)}%`:'')+`</div>`})();
+  const X=RS[r.race_id];const byU={};r.horses.forEach(h=>byU[String(h.umaban)]=h);
+  const resBox=X?(()=>{const top=Object.entries(X.fin).filter(([u,f])=>f[0]&&f[0]<=3).sort((a,b)=>a[1][0]-b[1][0]);
+    const ai3=r.horses.filter(h=>h.ai_rank<=3),ai3in=ai3.filter(h=>{const f=fin(r.race_id,h.umaban);return f&&f.rank&&f.rank<=3});
+    const ev=[`AI上位3頭のうち3着内 <b>${ai3in.length}頭</b>`+(ai3in.length?`(${ai3in.map(h=>`AI${h.ai_rank}位 ${esc(h.name)} ${esc(fin(r.race_id,h.umaban).rank)}着`).join('、')})`:'')];
+    r.horses.filter(h=>h.furi5>=2).forEach(h=>{const f=fin(r.race_id,h.umaban),fk=payOf(r.race_id,'fuku',h.umaban),tn=payOf(r.race_id,'tan',h.umaban);ev.push(`★本命 ${esc(h.name)}: ${f&&f.rank?esc(f.rank)+'着':'取消・中止'} → ${fk?`<b class="good">的中 複勝${yen(fk)}${tn?'・単勝'+yen(tn):''}</b>`:'<span class="bad">外れ</span>'}`)});
+    const pl=(k,l)=>X[k]&&X[k].length?`${l} ${X[k].map(([n,y])=>`${esc(n)} <b>${yen(y)}</b>`).join(' / ')}`:'';
+    return `<div class="res"><h4>結果</h4><ol>${top.map(([u,f])=>{const h=byU[u];return `<li><span class="fin f${f[0]}">${f[0]}着</span> ${esc(u)} ${esc(h?h.name:'')} <small class="note">${f[1]?esc(f[1])+'人気':''}${h?' ・ AI'+esc(h.ai_rank)+'位':''}</small></li>`}).join('')}</ol><div class="pays">${[pl('tan','単勝'),pl('fuku','複勝'),pl('umaren','馬連'),pl('wide','ワイド'),pl('sanrenpuku','3連複')].filter(Boolean).join(' ・ ')}</div><div class="ev">${ev.join('<br>')}</div></div>`})():'';
+  const res={};rows.filter(x=>x.race_id===r.race_id).forEach(x=>res[x.umaban]=x);
+  $('card').innerHTML=dsum+`<div class="rh"><h3>${esc(r.place)}${esc(r.R)}R ${esc(r.name)}</h3><span>${esc(r.start)}発走 ・ ${esc(r.surf==='ダ'?'ダート':r.surf)}${esc(r.dist)}m ・ ${esc(r.field)}頭 ・ 馬場 ${esc(r.baba||'未発表')}</span></div>
+  ${resBox}<div class="hl"><div class="hrow hhead"><span>AI</span><span>馬番</span><span>馬名</span><span>3着内</span><span class="why">根拠</span><span>人気</span></div>${r.horses.map(h=>{const w=res[h.umaban];const ft=finTag(r.race_id,h.umaban,false),fk0=payOf(r.race_id,'fuku',h.umaban),tn0=payOf(r.race_id,'tan',h.umaban),f0=fin(r.race_id,h.umaban);return `<div class="hrow ${h.furi5>=2?'hon':''} ${f0&&f0.rank&&f0.rank<=3?'top3':''}"><span class="rk">${esc(h.ai_rank)}</span><span class="um w${esc(h.waku)}">${esc(h.umaban)}</span><div>${ft?ft+' ':''}<b>${esc(h.name)}</b>${h.furi5>=2?' <span class="star">★本命</span>':''}${h.nerai?' <span class="nerai">騎手◎狙い目</span>':''}${fk0?`<span class="pay">複勝${yen(fk0)}${tn0?'・単勝'+yen(tn0):''}</span>`:''}<div class="note">${esc(h.sex_age)} ${esc(h.jockey)} ${esc(h.kinryo)} ・ 近走 ${esc(h.past||'なし')} ・ 追切 ${esc(h.training||'-')}</div>${h.jc&&h.jc.n>=5?`<div class="note">騎手×このコース ${esc(h.jc.n)}戦[${esc(h.jc.rec.join('-'))}] 複回収${esc(h.jc.fuk)}% 単回収${esc(h.jc.tan)}%</div>`:''}${!ft&&w&&w.status==='done'?`<div class="note"><b>結果 ${esc(w.rank)}着 ・ 複勝${w.fuku?esc(w.fuku)+'円':'外れ'}</b></div>`:''}${h.furi_detail&&h.furi_detail.length?`<details><summary>不利${esc(h.furi5)}回の中身</summary>${h.furi_detail.map(f=>`<div>${esc(f.date)} ${esc(f.place)}${esc(f.R)}R: ${esc(f.text||'被害馬')}</div>`).join('')}</details>`:''}</div><span class="pr">${Math.round(h.prob*100)}%<span class="bar"><i style="width:${Math.min(100,Math.round(h.prob*100))}%"></i></span></span><div class="why">${h.plus.map(x=>`<span class="p">＋${esc(x)}</span>`).join('')}${h.minus.map(x=>`<span class="m">－${esc(x)}</span>`).join('')}</div><span class="nk">${esc(h.ninki||'-')}人気<small>${esc(h.odds||'')}</small></span></div>`}).join('')}</div>
+  <p class="note">人気・オッズは出馬表取り込み時点の参考で、AIの計算には入っていません。${X?'着順の横の金額はその馬の複勝・単勝の払戻(100円あたり)です。':''}</p>`;
+}
+
+/* 記録 */
+const RULES=[['honmei','本命 複勝',r=>r.tags.includes('honmei'),'fuku'],['honmei','本命 単勝',r=>r.tags.includes('honmei'),'tan'],['h2','本命でAI2位以内 複勝',r=>r.tags.includes('honmei')&&r.ai_rank<=2,'fuku'],['nerai','騎手の狙い目(穴) 複勝',r=>r.tags.includes('nerai'),'fuku'],['nerai','騎手の狙い目(穴) 単勝',r=>r.tags.includes('nerai'),'tan'],['ai1','AI1位 複勝(参考)',r=>r.tags.includes('ai1'),'fuku']];
+const BT={'本命 複勝':'111%','本命 単勝':'146%','本命でAI2位以内 複勝':'100%','AI1位 複勝(参考)':'82%','騎手の狙い目(穴) 複勝':'102%','騎手の狙い目(穴) 単勝':'135%'};
+$('sum').innerHTML=RULES.map(([k,l,f,c])=>{const s=done.filter(f),n=s.length,p=s.reduce((a,r)=>a+r[c],0),hit=s.filter(r=>r[c]>0).length;const v=n?pct(p,n):null;return `<div class="box"><span>${esc(l)}</span><strong class="${v===null?'':v>=100?'good':'bad'}">${v===null?'—':v+'%'}</strong><em>${n}点 ・ 的中${hit} ・ 検証${BT[l]}</em></div>`}).join('');
+function curve(){const svg=$('curve'),W=svg.clientWidth,Hh=svg.clientHeight;const s=done.filter(r=>r.tags.includes('honmei'));if(!s.length){svg.innerHTML=`<text x="16" y="${Hh/2}" fill="currentColor" font-size="14">本命の結果が出ると、ここに累計収支の線が出ます</text>`;return}let c=0;const pts=[0,...s.map(r=>c+=r.fuku-100)];const mn=Math.min(0,...pts),mx=Math.max(0,...pts),pad=28;const x=i=>pad+i*(W-pad*2)/Math.max(1,pts.length-1),y=v=>pad+(mx-v)*(Hh-pad*2)/Math.max(1,mx-mn);svg.innerHTML=`<line x1="${pad}" x2="${W-pad}" y1="${y(0)}" y2="${y(0)}" stroke="var(--line)" stroke-width="2"/><polyline fill="none" stroke="var(--turf)" stroke-width="3" points="${pts.map((v,i)=>x(i)+','+y(v)).join(' ')}"/><text x="${W-pad}" y="${y(pts.at(-1))-8}" text-anchor="end" fill="currentColor" font-size="14" font-weight="700">${pts.at(-1)>=0?'+':''}${pts.at(-1)}円</text><text x="${pad}" y="${y(0)-6}" fill="var(--sub)" font-size="12">0円</text>`}
+const ro=new ResizeObserver(curve);ro.observe($('curve'));
+function ledger(){chips($('lf'),[['honmei','本命'],['nerai','騎手の狙い目'],['ai1','AI1位'],['all','すべて']],st.lf,v=>{st.lf=v;save();ledger()});const s=rows.filter(r=>st.lf==='all'||r.tags.includes(st.lf)).slice().reverse();$('ledger').innerHTML=s.length?`<div class="scroll"><table class="stack"><thead><tr><th>日付</th><th>レース</th><th>馬</th><th>AI</th><th>人気</th><th>着順</th><th>複勝</th><th>単勝</th></tr></thead><tbody>${s.map(r=>`<tr><td>${esc(md(r.date))}</td><td>${esc(r.place)}${esc(r.R)}R</td><td>${esc(r.umaban)} ${esc(r.name)}${r.tags.includes('honmei')?' <span class="star">★</span>':''}${r.tags.includes('nerai')?' <span class="nerai">騎手◎</span>':''}</td><td>${esc(r.ai_rank)}位</td><td>${esc(r.ninki??r.ninki_pred??'-')}</td><td>${r.status==='done'?esc(r.rank)+'着':r.status==='void'?'取消':'未確定'}</td><td class="n">${r.status==='done'?(r.fuku?esc(r.fuku):'0'):''}</td><td class="n">${r.status==='done'&&(r.tags.includes('honmei')||r.tags.includes('nerai'))?(r.tan?esc(r.tan):'0'):''}</td></tr>`).join('')}</tbody></table></div>`:'<div class="empty">まだ記録はありません。最初の週末のレースが終わると、ここに並びます。</div>'}
+ledger();
+
+/* 検証表 */
+$('bt').querySelector('tbody').innerHTML=(D.backtest||[]).map(b=>`<tr><td>${esc(b[0])}</td><td class="n">${esc(b[1])}</td><td class="n">${esc(b[2])}%</td><td class="n"><b>${esc(b[3])}%</b></td><td class="n">${esc(b[4])}%</td></tr>`).join('');
+
+/* タブ */
+const TABS=['yoso','kiroku','setsumei'];
+function tab(t){TABS.forEach(x=>{$('t-'+x).setAttribute('aria-selected',x===t);$('v-'+x).hidden=x!==t});if(t==='kiroku')curve();if(location.hash!=='#'+t)history.replaceState(null,'','#'+t)}
+TABS.forEach(t=>$('t-'+t).onclick=()=>tab(t));
+window.addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(TABS.includes(h))tab(h)});
+render();
+const h0=location.hash.slice(1);tab(TABS.includes(h0)?h0:'yoso');
+}
+</script>
+</body>
+</html>
