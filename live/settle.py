@@ -85,6 +85,7 @@ def main():
     n_set = 0; drop = []
     for k, r in rows.items():
         if r.get("status") not in ("pending", "void"): continue   # 返還も、結果を取り直したら付け直す
+        if r["umaban"] > 100: continue   # 馬番未定のうちに出した予想(仮番号)は照合できない → 未確定のまま
         p = load_payout(a, r["race_id"], RES)
         if p is None: continue
         fin = {f["umaban"]: f for f in p.get("finishers", [])}
