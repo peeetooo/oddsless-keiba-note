@@ -2615,8 +2615,8 @@
     "fuk": 76,
     "tan": 68
    },
-   "ninki_pred": "3",
-   "odds_pred": "4.9",
+   "ninki_pred": "1",
+   "odds_pred": "3.0",
    "tags": [
     "ai1"
    ],
@@ -2644,8 +2644,8 @@
     "fuk": 110,
     "tan": 70
    },
-   "ninki_pred": "2",
-   "odds_pred": "2.8",
+   "ninki_pred": "1",
+   "odds_pred": "4.1",
    "tags": [
     "ai1"
    ],
@@ -2674,7 +2674,7 @@
     "tan": 17
    },
    "ninki_pred": "1",
-   "odds_pred": "1.1",
+   "odds_pred": "1.9",
    "tags": [
     "ai1"
    ],
@@ -2703,7 +2703,7 @@
     "tan": 75
    },
    "ninki_pred": "1",
-   "odds_pred": "2.2",
+   "odds_pred": "3.4",
    "tags": [
     "ai1"
    ],
@@ -2731,8 +2731,8 @@
     "fuk": 92,
     "tan": 0
    },
-   "ninki_pred": "3",
-   "odds_pred": "8.8",
+   "ninki_pred": "1",
+   "odds_pred": "4.4",
    "tags": [
     "ai1"
    ],
@@ -2760,8 +2760,8 @@
     "fuk": 86,
     "tan": 201
    },
-   "ninki_pred": "6",
-   "odds_pred": "12.5",
+   "ninki_pred": "2",
+   "odds_pred": "4.9",
    "tags": [
     "ai1"
    ],
@@ -2789,8 +2789,8 @@
     "fuk": 90,
     "tan": 78
    },
-   "ninki_pred": "5",
-   "odds_pred": "37.6",
+   "ninki_pred": "1",
+   "odds_pred": "4.3",
    "tags": [
     "ai1"
    ],
@@ -2818,8 +2818,8 @@
     "fuk": 82,
     "tan": 68
    },
-   "ninki_pred": null,
-   "odds_pred": null,
+   "ninki_pred": "4",
+   "odds_pred": "9.0",
    "tags": [
     "ai1"
    ],
@@ -2847,8 +2847,8 @@
     "fuk": 76,
     "tan": 52
    },
-   "ninki_pred": "6",
-   "odds_pred": "19.6",
+   "ninki_pred": "3",
+   "odds_pred": "7.3",
    "tags": [
     "ai1"
    ],
@@ -2877,7 +2877,7 @@
     "tan": 0
    },
    "ninki_pred": "1",
-   "odds_pred": "1.4",
+   "odds_pred": "2.8",
    "tags": [
     "ai1"
    ],
@@ -2906,7 +2906,7 @@
     "tan": 35
    },
    "ninki_pred": "6",
-   "odds_pred": "142.9",
+   "odds_pred": "11.9",
    "tags": [
     "ai1"
    ],
@@ -2934,8 +2934,8 @@
     "fuk": 74,
     "tan": 36
    },
-   "ninki_pred": "2",
-   "odds_pred": "5.8",
+   "ninki_pred": "1",
+   "odds_pred": "2.9",
    "tags": [
     "ai1"
    ],
@@ -2963,39 +2963,10 @@
     "fuk": 74,
     "tan": 36
    },
-   "ninki_pred": "2",
-   "odds_pred": "5.8",
+   "ninki_pred": "3",
+   "odds_pred": "5.0",
    "tags": [
     "ai1"
-   ],
-   "status": "pending"
-  },
-  {
-   "race_id": "202609050703",
-   "date": "2026-12-26",
-   "place": "阪神",
-   "R": 3,
-   "race_name": "サラ系2歳未勝利",
-   "umaban": 8,
-   "name": "サンライズビッグ",
-   "ai_rank": 2,
-   "prob": 0.723,
-   "furi5": 0,
-   "jc": {
-    "n": 37,
-    "rec": [
-     5,
-     6,
-     4,
-     22
-    ],
-    "fuk": 202,
-    "tan": 174
-   },
-   "ninki_pred": "6",
-   "odds_pred": "45.2",
-   "tags": [
-    "nerai"
    ],
    "status": "pending"
   },
@@ -3051,7 +3022,7 @@
     "tan": 0
    },
    "ninki_pred": "2",
-   "odds_pred": "3.6",
+   "odds_pred": "3.8",
    "tags": [
     "ai1"
    ],
@@ -3080,7 +3051,7 @@
     "tan": 43
    },
    "ninki_pred": "1",
-   "odds_pred": "2.0",
+   "odds_pred": "2.5",
    "tags": [
     "ai1"
    ],
@@ -3109,7 +3080,7 @@
     "tan": 480
    },
    "ninki_pred": "1",
-   "odds_pred": "1.4",
+   "odds_pred": "2.8",
    "tags": [
     "ai1"
    ],
@@ -3138,7 +3109,7 @@
     "tan": 30
    },
    "ninki_pred": "1",
-   "odds_pred": "3.6",
+   "odds_pred": "2.9",
    "tags": [
     "ai1"
    ],
@@ -3166,39 +3137,10 @@
     "fuk": 72,
     "tan": 0
    },
-   "ninki_pred": "2",
-   "odds_pred": "3.9",
+   "ninki_pred": "5",
+   "odds_pred": "10.8",
    "tags": [
     "honmei"
-   ],
-   "status": "pending"
-  },
-  {
-   "race_id": "202609050707",
-   "date": "2026-12-26",
-   "place": "阪神",
-   "R": 7,
-   "race_name": "サラ系3歳上1000万円以下",
-   "umaban": 13,
-   "name": "ビズロード",
-   "ai_rank": 3,
-   "prob": 0.385,
-   "furi5": 0,
-   "jc": {
-    "n": 80,
-    "rec": [
-     8,
-     8,
-     8,
-     56
-    ],
-    "fuk": 120,
-    "tan": 112
-   },
-   "ninki_pred": "9",
-   "odds_pred": "27.6",
-   "tags": [
-    "nerai"
    ],
    "status": "pending"
   },
@@ -3224,8 +3166,8 @@
     "fuk": 78,
     "tan": 285
    },
-   "ninki_pred": "2",
-   "odds_pred": "5.0",
+   "ninki_pred": "6",
+   "odds_pred": "7.0",
    "tags": [
     "ai1"
    ],
@@ -3253,8 +3195,8 @@
     "fuk": 53,
     "tan": 0
    },
-   "ninki_pred": "3",
-   "odds_pred": "9.0",
+   "ninki_pred": "5",
+   "odds_pred": "10.7",
    "tags": [
     "ai1"
    ],
@@ -3282,8 +3224,8 @@
     "fuk": 67,
     "tan": 30
    },
-   "ninki_pred": "5",
-   "odds_pred": "63.0",
+   "ninki_pred": "4",
+   "odds_pred": "6.0",
    "tags": [
     "ai1"
    ],
@@ -3312,7 +3254,7 @@
     "tan": 0
    },
    "ninki_pred": "9",
-   "odds_pred": "48.7",
+   "odds_pred": "21.9",
    "tags": [
     "honmei"
    ],
@@ -3341,38 +3283,9 @@
     "tan": 86
    },
    "ninki_pred": "1",
-   "odds_pred": "1.3",
+   "odds_pred": "2.7",
    "tags": [
     "ai1"
-   ],
-   "status": "pending"
-  },
-  {
-   "race_id": "202609050712",
-   "date": "2026-12-26",
-   "place": "阪神",
-   "R": 12,
-   "race_name": "サラ系3歳上500万円以下",
-   "umaban": 11,
-   "name": "マイリトルヒーロー",
-   "ai_rank": 2,
-   "prob": 0.326,
-   "furi5": 0,
-   "jc": {
-    "n": 28,
-    "rec": [
-     1,
-     5,
-     2,
-     20
-    ],
-    "fuk": 150,
-    "tan": 10
-   },
-   "ninki_pred": "8",
-   "odds_pred": "27.4",
-   "tags": [
-    "nerai"
    ],
    "status": "pending"
   },
@@ -3398,8 +3311,8 @@
     "fuk": 91,
     "tan": 61
    },
-   "ninki_pred": "7",
-   "odds_pred": "20.6",
+   "ninki_pred": "3",
+   "odds_pred": "6.5",
    "tags": [
     "ai1"
    ],
@@ -3794,8 +3707,8 @@
     "fuk": 94,
     "tan": 35
    },
-   "ninki_pred": "3",
-   "odds_pred": "6.1",
+   "ninki_pred": "5",
+   "odds_pred": "8.2",
    "tags": [
     "ai1"
    ],
