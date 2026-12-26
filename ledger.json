@@ -3173,7 +3173,12 @@
    "tags": [
     "ai1"
    ],
-   "status": "pending"
+   "status": "done",
+   "rank": 2,
+   "ninki": 1,
+   "odds": 2.4,
+   "fuku": 110,
+   "tan": 0
   },
   {
    "race_id": "202609050707",
@@ -3202,7 +3207,12 @@
    "tags": [
     "honmei"
    ],
-   "status": "pending"
+   "status": "done",
+   "rank": 3,
+   "ninki": 4,
+   "odds": 9.0,
+   "fuku": 220,
+   "tan": 0
   },
   {
    "race_id": "202609050708",
