@@ -135,6 +135,7 @@ h2.sec{font-size:22px;margin:22px 0 10px}
     <div id="card"></div>
   </section>
   <section id="v-kiroku" hidden>
+    <h2 class="sec" style="margin-top:0">累計の成績(12/19から)</h2>
     <div class="grid2" id="sum"></div>
     <h2 class="sec">本命のワイド(各100円)の収支の推移</h2>
     <svg id="curve" role="img" aria-label="本命のワイドの累計収支"></svg>
@@ -200,7 +201,19 @@ const wAgg=f=>{const s=done.filter(r=>r.tags.includes('honmei')&&r.wide_n&&(!f||
 const agg=f=>{const s=done.filter(f);return{n:s.length,hit:s.filter(r=>r.fuku>0).length,fk:s.reduce((a,r)=>a+r.fuku,0),tn:s.reduce((a,r)=>a+r.tan,0),thit:s.filter(r=>r.tan>0).length}};
 const H=agg(r=>r.tags.includes('honmei'));
 const WA=wAgg();
-$('stat').innerHTML=`<h2>本命のワイドの成績</h2><div class="big">${WA.n?pct(WA.p,WA.n)+'%':'—'}</div><span class="note">${WA.n?`${WA.h}頭・${WA.n}点・的中${WA.hit}点 ・ 収支${WA.p-WA.n*100>=0?'+':''}${(WA.p-WA.n*100).toLocaleString()}円`:'記録はこれから'} ・ 過去の検証は122%</span><div class="kv"><div><span>複勝回収率</span><strong>${H.n?pct(H.fk,H.n)+'%':'—'}</strong></div><div><span>単勝回収率</span><strong>${H.n?pct(H.tn,H.n)+'%':'—'}</strong></div></div>`;
+/* 上の枠: 今日の本命の成績(累計は「記録」タブ)。今日に本命がいなければ、結果が出た直近の日 */
+{const tdy=new Date(Date.now()+9*3600e3).toISOString().slice(0,10);const isH=r=>r.tags.includes('honmei');
+ const hdays=[...new Set(rows.filter(isH).map(r=>r.date))].sort();
+ const sd=hdays.includes(tdy)?tdy:hdays.filter(d=>d<tdy&&done.some(r=>r.date===d&&isH(r))).at(-1);
+ const all=rows.filter(r=>r.date===sd&&isH(r)),ds=all.filter(r=>r.status==='done');
+ const W=wAgg(r=>r.date===sd),Hd=agg(r=>r.date===sd&&isH(r));
+ const ttl=!sd?'本命の成績':sd===tdy?`今日 ${md(sd)} の本命の成績`:`前回 ${md(sd)} の本命の成績`;
+ const wait=sd&&!ds.length;
+ const pl=W.p+Hd.fk+Hd.tn-(W.n+Hd.n*2)*100;
+ $('stat').innerHTML=`<h2>${esc(ttl)}</h2>`+(!sd?'<div class="big">—</div><span class="note">記録はこれから</span>':
+  `<div class="big">${wait?'結果待ち':W.n?'ワイド '+pct(W.p,W.n)+'%':'—'}</div><span class="note">${wait?`本命${all.length}頭。レースが終わると10〜20分で入ります`:`本命${all.length}頭${ds.length<all.length?`(確定${ds.length}頭)`:''} ・ ワイド${W.n}点・的中${W.hit}点 ・ 収支(ワイド・複勝・単勝)${pl>=0?'+':''}${pl.toLocaleString()}円`}</span>`+
+  `<div class="kv"><div><span>複勝回収率</span><strong>${Hd.n?pct(Hd.fk,Hd.n)+'%':'—'}</strong></div><div><span>単勝回収率</span><strong>${Hd.n?pct(Hd.tn,Hd.n)+'%':'—'}</strong></div></div>`)+
+  `<p class="note" style="margin:10px 0 0"><a href="#kiroku" style="color:#cfe5d7">累計の成績は「記録」タブ</a></p>`;}
 
 /* 予想 */
 const days=[...new Set(races.map(r=>r.date))].sort();
