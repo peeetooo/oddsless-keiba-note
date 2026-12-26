@@ -2824,7 +2824,12 @@
    "tags": [
     "ai1"
    ],
-   "status": "pending"
+   "status": "done",
+   "rank": 5,
+   "ninki": 1,
+   "odds": 2.6,
+   "fuku": 0,
+   "tan": 0
   },
   {
    "race_id": "202606050708",
