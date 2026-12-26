@@ -3643,56 +3643,26 @@
    "place": "中山",
    "R": 1,
    "race_name": "サラ系2歳未勝利",
-   "umaban": 12,
-   "name": "エレクトス",
-   "ai_rank": 3,
-   "prob": 0.513,
-   "furi5": 0,
-   "jc": {
-    "n": 33,
-    "rec": [
-     7,
-     2,
-     7,
-     17
-    ],
-    "fuk": 148,
-    "tan": 185
-   },
-   "ninki_pred": null,
-   "odds_pred": null,
-   "tags": [
-    "nerai"
-   ],
-   "status": "pending"
-  },
-  {
-   "race_id": "202606050801",
-   "date": "2026-12-27",
-   "place": "中山",
-   "R": 1,
-   "race_name": "サラ系2歳未勝利",
    "umaban": 13,
    "name": "フェスティヴガッツ",
    "ai_rank": 1,
-   "prob": 0.587,
+   "prob": 0.596,
    "furi5": 0,
    "jc": {
-    "n": 168,
+    "n": 171,
     "rec": [
      22,
      21,
      12,
-     113
+     116
     ],
-    "fuk": 108,
-    "tan": 190
+    "fuk": 106,
+    "tan": 186
    },
-   "ninki_pred": null,
-   "odds_pred": null,
+   "ninki_pred": "3",
+   "odds_pred": "7.0",
    "tags": [
-    "ai1",
-    "nerai"
+    "ai1"
    ],
    "status": "pending"
   },
@@ -3705,7 +3675,7 @@
    "umaban": 13,
    "name": "ニシノイブシギン",
    "ai_rank": 1,
-   "prob": 0.425,
+   "prob": 0.505,
    "furi5": 0,
    "jc": {
     "n": 179,
@@ -3718,39 +3688,10 @@
     "fuk": 70,
     "tan": 74
    },
-   "ninki_pred": null,
-   "odds_pred": null,
+   "ninki_pred": "1",
+   "odds_pred": "2.9",
    "tags": [
     "ai1"
-   ],
-   "status": "pending"
-  },
-  {
-   "race_id": "202606050803",
-   "date": "2026-12-27",
-   "place": "中山",
-   "R": 3,
-   "race_name": "サラ系2歳未勝利",
-   "umaban": 11,
-   "name": "フェロックス",
-   "ai_rank": 3,
-   "prob": 0.529,
-   "furi5": 0,
-   "jc": {
-    "n": 37,
-    "rec": [
-     5,
-     2,
-     3,
-     27
-    ],
-    "fuk": 124,
-    "tan": 360
-   },
-   "ninki_pred": null,
-   "odds_pred": null,
-   "tags": [
-    "nerai"
    ],
    "status": "pending"
   },
@@ -3763,21 +3704,21 @@
    "umaban": 12,
    "name": "メジェグレイス",
    "ai_rank": 1,
-   "prob": 0.607,
+   "prob": 0.609,
    "furi5": 0,
    "jc": {
-    "n": 38,
+    "n": 39,
     "rec": [
      1,
-     4,
+     5,
      3,
      30
     ],
-    "fuk": 44,
+    "fuk": 55,
     "tan": 15
    },
-   "ninki_pred": null,
-   "odds_pred": null,
+   "ninki_pred": "1",
+   "odds_pred": "3.3",
    "tags": [
     "ai1"
    ],
@@ -3792,7 +3733,7 @@
    "umaban": 8,
    "name": "ユウライクスター",
    "ai_rank": 1,
-   "prob": 0.697,
+   "prob": 0.722,
    "furi5": 0,
    "jc": {
     "n": 70,
@@ -3805,8 +3746,8 @@
     "fuk": 97,
     "tan": 82
    },
-   "ninki_pred": null,
-   "odds_pred": null,
+   "ninki_pred": "2",
+   "odds_pred": "6.5",
    "tags": [
     "ai1"
    ],
@@ -3821,21 +3762,21 @@
    "umaban": 13,
    "name": "アイオブザタイガー",
    "ai_rank": 1,
-   "prob": 0.548,
+   "prob": 0.53,
    "furi5": 0,
    "jc": {
-    "n": 17,
+    "n": 18,
     "rec": [
      3,
      2,
      1,
-     11
+     12
     ],
-    "fuk": 96,
-    "tan": 59
+    "fuk": 91,
+    "tan": 56
    },
-   "ninki_pred": null,
-   "odds_pred": null,
+   "ninki_pred": "4",
+   "odds_pred": "8.3",
    "tags": [
     "ai1"
    ],
@@ -3850,21 +3791,21 @@
    "umaban": 2,
    "name": "ディヴァインスペル",
    "ai_rank": 1,
-   "prob": 0.642,
+   "prob": 0.638,
    "furi5": 0,
    "jc": {
-    "n": 63,
+    "n": 65,
     "rec": [
-     19,
-     8,
+     20,
+     9,
      9,
      27
     ],
-    "fuk": 76,
-    "tan": 75
+    "fuk": 80,
+    "tan": 91
    },
-   "ninki_pred": null,
-   "odds_pred": null,
+   "ninki_pred": "2",
+   "odds_pred": "2.7",
    "tags": [
     "ai1"
    ],
@@ -3879,7 +3820,7 @@
    "umaban": 1,
    "name": "アイアンパイク",
    "ai_rank": 1,
-   "prob": 0.538,
+   "prob": 0.528,
    "furi5": 0,
    "jc": {
     "n": 37,
@@ -3892,8 +3833,8 @@
     "fuk": 62,
     "tan": 83
    },
-   "ninki_pred": null,
-   "odds_pred": null,
+   "ninki_pred": "2",
+   "odds_pred": "7.0",
    "tags": [
     "ai1"
    ],
@@ -3908,7 +3849,7 @@
    "umaban": 7,
    "name": "ウリズンベー",
    "ai_rank": 1,
-   "prob": 0.578,
+   "prob": 0.585,
    "furi5": 0,
    "jc": {
     "n": 179,
@@ -3921,8 +3862,8 @@
     "fuk": 85,
     "tan": 65
    },
-   "ninki_pred": null,
-   "odds_pred": null,
+   "ninki_pred": "3",
+   "odds_pred": "6.5",
    "tags": [
     "ai1"
    ],
@@ -3937,21 +3878,21 @@
    "umaban": 5,
    "name": "エーデルゼーレ",
    "ai_rank": 1,
-   "prob": 0.695,
+   "prob": 0.713,
    "furi5": 0,
    "jc": {
-    "n": 4,
+    "n": 5,
     "rec": [
      2,
      1,
      0,
-     1
+     2
     ],
-    "fuk": 218,
-    "tan": 185
+    "fuk": 174,
+    "tan": 148
    },
-   "ninki_pred": null,
-   "odds_pred": null,
+   "ninki_pred": "1",
+   "odds_pred": "3.3",
    "tags": [
     "ai1"
    ],
@@ -3966,7 +3907,7 @@
    "umaban": 6,
    "name": "イノセントキャット",
    "ai_rank": 1,
-   "prob": 0.568,
+   "prob": 0.563,
    "furi5": 0,
    "jc": {
     "n": 175,
@@ -3979,39 +3920,10 @@
     "fuk": 75,
     "tan": 65
    },
-   "ninki_pred": null,
-   "odds_pred": null,
+   "ninki_pred": "2",
+   "odds_pred": "4.2",
    "tags": [
     "ai1"
-   ],
-   "status": "pending"
-  },
-  {
-   "race_id": "202606050810",
-   "date": "2026-12-27",
-   "place": "中山",
-   "R": 10,
-   "race_name": "2026フェアウェルステークス",
-   "umaban": 13,
-   "name": "ワンダラー",
-   "ai_rank": 3,
-   "prob": 0.375,
-   "furi5": 0,
-   "jc": {
-    "n": 168,
-    "rec": [
-     22,
-     21,
-     12,
-     113
-    ],
-    "fuk": 108,
-    "tan": 190
-   },
-   "ninki_pred": null,
-   "odds_pred": null,
-   "tags": [
-    "nerai"
    ],
    "status": "pending"
   },
@@ -4027,15 +3939,15 @@
    "prob": 0.537,
    "furi5": 0,
    "jc": {
-    "n": 12,
+    "n": 13,
     "rec": [
      2,
      4,
      3,
-     3
+     4
     ],
-    "fuk": 94,
-    "tan": 35
+    "fuk": 87,
+    "tan": 32
    },
    "ninki_pred": "4",
    "odds_pred": "6.9",
@@ -4053,7 +3965,7 @@
    "umaban": 1,
    "name": "チャンネルトンネル",
    "ai_rank": 10,
-   "prob": 0.161,
+   "prob": 0.157,
    "furi5": 2,
    "jc": {
     "n": 38,
@@ -4066,8 +3978,8 @@
     "fuk": 70,
     "tan": 12
    },
-   "ninki_pred": null,
-   "odds_pred": null,
+   "ninki_pred": "5",
+   "odds_pred": "11.1",
    "tags": [
     "honmei"
    ],
@@ -4109,7 +4021,7 @@
    "umaban": 3,
    "name": "マクリール",
    "ai_rank": 1,
-   "prob": 0.538,
+   "prob": 0.54,
    "furi5": 0,
    "jc": {
     "n": 25,
@@ -4122,8 +4034,8 @@
     "fuk": 108,
     "tan": 107
    },
-   "ninki_pred": null,
-   "odds_pred": null,
+   "ninki_pred": "6",
+   "odds_pred": "11.7",
    "tags": [
     "ai1",
     "nerai"
@@ -4136,55 +4048,26 @@
    "place": "阪神",
    "R": 1,
    "race_name": "サラ系2歳未勝利",
-   "umaban": 2,
-   "name": "ソウカイファンキー",
+   "umaban": 14,
+   "name": "ホウオウテンノージ",
    "ai_rank": 1,
-   "prob": 0.482,
+   "prob": 0.501,
    "furi5": 0,
    "jc": {
-    "n": 71,
+    "n": 23,
     "rec": [
-     9,
-     4,
-     3,
-     55
+     2,
+     2,
+     0,
+     19
     ],
-    "fuk": 48,
-    "tan": 52
+    "fuk": 66,
+    "tan": 65
    },
-   "ninki_pred": null,
-   "odds_pred": null,
+   "ninki_pred": "3",
+   "odds_pred": "7.5",
    "tags": [
     "ai1"
-   ],
-   "status": "pending"
-  },
-  {
-   "race_id": "202609050802",
-   "date": "2026-12-27",
-   "place": "阪神",
-   "R": 2,
-   "race_name": "サラ系2歳未勝利",
-   "umaban": 2,
-   "name": "ボビーザグレート",
-   "ai_rank": 2,
-   "prob": 0.615,
-   "furi5": 0,
-   "jc": {
-    "n": 80,
-    "rec": [
-     8,
-     8,
-     8,
-     56
-    ],
-    "fuk": 120,
-    "tan": 112
-   },
-   "ninki_pred": null,
-   "odds_pred": null,
-   "tags": [
-    "nerai"
    ],
    "status": "pending"
   },
@@ -4197,7 +4080,7 @@
    "umaban": 5,
    "name": "ボーオーブ",
    "ai_rank": 1,
-   "prob": 0.794,
+   "prob": 0.8,
    "furi5": 0,
    "jc": {
     "n": 105,
@@ -4210,11 +4093,10 @@
     "fuk": 110,
     "tan": 98
    },
-   "ninki_pred": null,
-   "odds_pred": null,
+   "ninki_pred": "1",
+   "odds_pred": "2.1",
    "tags": [
-    "ai1",
-    "nerai"
+    "ai1"
    ],
    "status": "pending"
   },
@@ -4227,7 +4109,7 @@
    "umaban": 14,
    "name": "ヴェレアモー",
    "ai_rank": 1,
-   "prob": 0.54,
+   "prob": 0.513,
    "furi5": 0,
    "jc": {
     "n": 32,
@@ -4240,11 +4122,10 @@
     "fuk": 100,
     "tan": 98
    },
-   "ninki_pred": null,
-   "odds_pred": null,
+   "ninki_pred": "2",
+   "odds_pred": "5.3",
    "tags": [
-    "ai1",
-    "nerai"
+    "ai1"
    ],
    "status": "pending"
   },
@@ -4257,7 +4138,7 @@
    "umaban": 3,
    "name": "タイセイシュペール",
    "ai_rank": 1,
-   "prob": 0.502,
+   "prob": 0.535,
    "furi5": 0,
    "jc": {
     "n": 103,
@@ -4270,8 +4151,8 @@
     "fuk": 85,
     "tan": 108
    },
-   "ninki_pred": null,
-   "odds_pred": null,
+   "ninki_pred": "1",
+   "odds_pred": "2.5",
    "tags": [
     "ai1"
    ],
@@ -4286,7 +4167,7 @@
    "umaban": 7,
    "name": "ヌーヴェルエポック",
    "ai_rank": 1,
-   "prob": 0.357,
+   "prob": 0.364,
    "furi5": 0,
    "jc": {
     "n": 62,
@@ -4299,11 +4180,10 @@
     "fuk": 110,
     "tan": 37
    },
-   "ninki_pred": null,
-   "odds_pred": null,
+   "ninki_pred": "2",
+   "odds_pred": "5.7",
    "tags": [
-    "ai1",
-    "nerai"
+    "ai1"
    ],
    "status": "pending"
   },
@@ -4313,24 +4193,24 @@
    "place": "阪神",
    "R": 7,
    "race_name": "サラ系3歳上500万円以下",
-   "umaban": 12,
-   "name": "セッシュウ",
+   "umaban": 13,
+   "name": "モズジェネラル",
    "ai_rank": 1,
-   "prob": 0.569,
+   "prob": 0.584,
    "furi5": 0,
    "jc": {
-    "n": 109,
+    "n": 75,
     "rec": [
-     4,
-     6,
-     4,
-     95
+     12,
+     13,
+     10,
+     40
     ],
-    "fuk": 47,
-    "tan": 72
+    "fuk": 92,
+    "tan": 50
    },
-   "ninki_pred": null,
-   "odds_pred": null,
+   "ninki_pred": "2",
+   "odds_pred": "4.9",
    "tags": [
     "ai1"
    ],
@@ -4345,7 +4225,7 @@
    "umaban": 10,
    "name": "フウセン",
    "ai_rank": 1,
-   "prob": 0.642,
+   "prob": 0.66,
    "furi5": 0,
    "jc": {
     "n": 24,
@@ -4358,39 +4238,10 @@
     "fuk": 78,
     "tan": 174
    },
-   "ninki_pred": null,
-   "odds_pred": null,
+   "ninki_pred": "4",
+   "odds_pred": "8.5",
    "tags": [
     "ai1"
-   ],
-   "status": "pending"
-  },
-  {
-   "race_id": "202609050809",
-   "date": "2026-12-27",
-   "place": "阪神",
-   "R": 9,
-   "race_name": "フォーチュンカップ",
-   "umaban": 9,
-   "name": "レッドフェルメール",
-   "ai_rank": 3,
-   "prob": 0.337,
-   "furi5": 1,
-   "jc": {
-    "n": 50,
-    "rec": [
-     3,
-     5,
-     6,
-     36
-    ],
-    "fuk": 113,
-    "tan": 26
-   },
-   "ninki_pred": null,
-   "odds_pred": null,
-   "tags": [
-    "nerai"
    ],
    "status": "pending"
   },
@@ -4403,53 +4254,23 @@
    "umaban": 10,
    "name": "サーディンラン",
    "ai_rank": 1,
-   "prob": 0.405,
+   "prob": 0.394,
    "furi5": 0,
    "jc": {
-    "n": 56,
+    "n": 57,
     "rec": [
      4,
      2,
      6,
-     44
+     45
     ],
-    "fuk": 168,
-    "tan": 75
+    "fuk": 165,
+    "tan": 74
    },
-   "ninki_pred": null,
-   "odds_pred": null,
+   "ninki_pred": "4",
+   "odds_pred": "8.3",
    "tags": [
-    "ai1",
-    "nerai"
-   ],
-   "status": "pending"
-  },
-  {
-   "race_id": "202609050810",
-   "date": "2026-12-27",
-   "place": "阪神",
-   "R": 10,
-   "race_name": "サンクフルステークス",
-   "umaban": 3,
-   "name": "スウィートハピネス",
-   "ai_rank": 2,
-   "prob": 0.36,
-   "furi5": 0,
-   "jc": {
-    "n": 34,
-    "rec": [
-     3,
-     0,
-     1,
-     30
-    ],
-    "fuk": 106,
-    "tan": 671
-   },
-   "ninki_pred": null,
-   "odds_pred": null,
-   "tags": [
-    "nerai"
+    "ai1"
    ],
    "status": "pending"
   },
@@ -4462,7 +4283,7 @@
    "umaban": 8,
    "name": "ミュージシャン",
    "ai_rank": 1,
-   "prob": 0.508,
+   "prob": 0.495,
    "furi5": 1,
    "jc": {
     "n": 2,
@@ -4475,8 +4296,8 @@
     "fuk": 55,
     "tan": 90
    },
-   "ninki_pred": null,
-   "odds_pred": null,
+   "ninki_pred": "5",
+   "odds_pred": "6.7",
    "tags": [
     "ai1"
    ],
@@ -4490,8 +4311,8 @@
    "race_name": "ギャラクシーステークス",
    "umaban": 7,
    "name": "スリーピース",
-   "ai_rank": 12,
-   "prob": 0.102,
+   "ai_rank": 13,
+   "prob": 0.086,
    "furi5": 2,
    "jc": {
     "n": 80,
@@ -4504,8 +4325,8 @@
     "fuk": 73,
     "tan": 175
    },
-   "ninki_pred": null,
-   "odds_pred": null,
+   "ninki_pred": "10",
+   "odds_pred": "26.0",
    "tags": [
     "honmei"
    ],
@@ -4517,23 +4338,23 @@
      1
     ],
     [
-     1,
-     "シゲルショウグン",
+     8,
+     "ニシキギミッチー",
      2
     ],
     [
-     8,
-     "ニシキギミッチー",
+     1,
+     "シゲルショウグン",
      3
-    ],
-    [
-     14,
-     "アドマイヤデイトナ",
-     4
     ],
     [
      4,
      "バトゥーキ",
+     4
+    ],
+    [
+     2,
+     "ナイトアクアリウム",
      5
     ]
    ]
@@ -4547,7 +4368,7 @@
    "umaban": 10,
    "name": "ヨリノレジェンド",
    "ai_rank": 1,
-   "prob": 0.396,
+   "prob": 0.398,
    "furi5": 0,
    "jc": {
     "n": 14,
@@ -4560,39 +4381,10 @@
     "fuk": 56,
     "tan": 0
    },
-   "ninki_pred": null,
-   "odds_pred": null,
+   "ninki_pred": "4",
+   "odds_pred": "8.8",
    "tags": [
     "ai1"
-   ],
-   "status": "pending"
-  },
-  {
-   "race_id": "202609050812",
-   "date": "2026-12-27",
-   "place": "阪神",
-   "R": 12,
-   "race_name": "カウントダウンステークス",
-   "umaban": 4,
-   "name": "ディアドコス",
-   "ai_rank": 3,
-   "prob": 0.32,
-   "furi5": 0,
-   "jc": {
-    "n": 22,
-    "rec": [
-     3,
-     3,
-     1,
-     15
-    ],
-    "fuk": 119,
-    "tan": 231
-   },
-   "ninki_pred": null,
-   "odds_pred": null,
-   "tags": [
-    "nerai"
    ],
    "status": "pending"
   },
@@ -4605,7 +4397,7 @@
    "umaban": 9,
    "name": "ゼロヴィジビリティ",
    "ai_rank": 1,
-   "prob": 0.481,
+   "prob": 0.488,
    "furi5": 0,
    "jc": {
     "n": 22,
@@ -4618,8 +4410,8 @@
     "fuk": 72,
     "tan": 155
    },
-   "ninki_pred": null,
-   "odds_pred": null,
+   "ninki_pred": "3",
+   "odds_pred": "6.3",
    "tags": [
     "ai1"
    ],
