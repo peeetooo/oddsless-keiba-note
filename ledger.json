@@ -4425,7 +4425,7 @@
    "tags": [
     "honmei"
    ],
-   "status": "pending",
+   "status": "done",
    "wide_opp": [
     [
      10,
@@ -4451,6 +4451,23 @@
      2,
      "ナイトアクアリウム",
      5
+    ]
+   ],
+   "rank": 1,
+   "ninki": 13,
+   "odds": 65.0,
+   "fuku": 1000,
+   "tan": 6500,
+   "wide_n": 5,
+   "wide": 11990,
+   "wide_hit": [
+    [
+     10,
+     2110
+    ],
+    [
+     8,
+     9880
     ]
    ]
   },
@@ -4481,7 +4498,12 @@
    "tags": [
     "ai1"
    ],
-   "status": "pending"
+   "status": "done",
+   "rank": 2,
+   "ninki": 1,
+   "odds": 3.8,
+   "fuku": 180,
+   "tan": 0
   },
   {
    "race_id": "202609050812",
