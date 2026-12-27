@@ -107,10 +107,10 @@ h2.sec{font-size:22px;margin:22px 0 10px}
 <body>
 <header class="band"><div class="wrap">
   <h1>オッズ無視AI 予想ノート</h1>
-  <p id="sub">オッズも人気も見ないAIの予想と、本命の買い目の成績</p>
+  <p id="sub">オッズも人気も見ないAIの予想と、検証中の本命の記録</p>
   <p><a href="nar.html" style="color:#fff">地方競馬(南関東)版へ</a></p>
   <div class="hero">
-    <div class="picks" id="picks"><h2>今週の本命 ★不利2回以上</h2></div>
+    <div class="picks" id="picks"><h2>検証中の本命 ★不利2回以上</h2></div>
     <div class="stat" id="stat"><h2>本命のワイドの成績</h2></div>
   </div>
 </div></header>
@@ -122,12 +122,11 @@ h2.sec{font-size:22px;margin:22px 0 10px}
 <main class="band"><div class="wrap">
   <section id="v-yoso">
     <div class="how">
-      <h2>買い方: 本命からAI上位5頭へ、ワイド5点</h2>
-      <div>★の本命(直近5走で不利を2回以上受けた馬)から、本命を除いたAI順位の上から5頭へ、ワイドを各100円で買います。検証(約4,400レース、本命247頭)では的中率34%・回収率122%でした。ただし4つの期間のうち2つは100%を下回っていて、まだ確実とは言えません。複勝(検証110%)・単勝(同147%)も参考で記録を続けます。</div>
+      <h2>本命(不利2回以上)は検証中です。買い目のおすすめはありません</h2>
+      <div>2022〜2023年のデータを足して確かめ直したところ、本命のワイドの回収率は、条件を見つけた期間(2024年12月〜)の118%に対し、その前の期間(2022年7月〜2024年11月、249頭)では76%でした。全部合わせると496頭で97%です。見つけた期間がたまたま良かった可能性が高いので、おすすめから外しました。</div>
       <ul>
-        <li>AI上位で絞らない: 本命のうちAI6位以下でも複勝120%でした。AI上位に絞っても、回収率ははっきりとは上がりませんでした。</li>
-        <li>AI1位をそのまま買うのは見送り: 検証の複勝回収率は85%で、100%に届きません。AI順位と根拠は検討の参考に。</li>
-        <li>本命は週に数頭しか出ず、結果の上下が大きいので、1点100〜数百円の少額で続けながら記録を見ていきます。</li>
+        <li>★の馬と、ワイド・複勝・単勝の成績は、確かめるために毎週記録を続けます。</li>
+        <li>AI1位の複勝も検証の回収率は85%前後で、100%に届きません。AI順位と根拠は検討の参考に。</li>
       </ul>
     </div>
     <div class="chips" id="days"></div>
@@ -146,12 +145,12 @@ h2.sec{font-size:22px;margin:22px 0 10px}
   </section>
   <section id="v-setsumei" hidden>
     <h2 class="sec">本命は「直近5走で2回以上、不利を受けた馬」</h2>
-    <p>JRA公式の「競走中の出来事等」で、他馬の斜行などの<b>被害馬</b>として載ったレースが、直近5走のうち2回以上ある馬を本命にします。何度も不利で負けている馬は実力より人気が下がりがちで、過去2年の検証ではそこに配当の歪みがありました。2026年12月26日からは、本命からAI上位5頭(本命を除く)へのワイド5点を買い目にして、各100円で記録します。相手が取消・除外のときはその1点を返還として除きます。複勝・単勝も各100円で記録を続けます。</p>
+    <p>JRA公式の「競走中の出来事等」で、他馬の斜行などの<b>被害馬</b>として載ったレースが、直近5走のうち2回以上ある馬を本命にします。何度も不利で負けている馬は実力より人気が下がりがちで、過去2年の検証ではそこに配当の歪みがあるように見えました。しかし2022〜2023年のデータを足すと再現せず、2026年12月27日に買い目のおすすめから外して「検証中」にしました。2026年12月26日からは、本命からAI上位5頭(本命を除く)へのワイド5点を、各100円で買ったものとして記録しています。相手が取消・除外のときはその1点を返還として除きます。複勝・単勝も各100円で記録を続けます。</p>
     <p>AI(統合モデル)は、5場約6,600レースの過去走・騎手・血統・追い切り・不利・コース傾向・相手関係から3着内に入る確率を出します。相手関係は2026年12月26日に追加しました。着差と対戦相手から出した「強さの点数」で、戦った相手がその後に走ると点数も変わります。オッズ・人気・過去走の人気は一切入れていません。表の「人気」は出馬表の時点の参考で、予想には使っていません。AIの順位だけで買うと複勝回収率は85%前後なので、順位と根拠は検討材料として見てください。</p>
     <h2 class="sec">騎手の狙い目(騎手×コース)</h2>
     <p>騎手ごとに、同じ競馬場・芝ダート・距離での2024年1月からの成績と、複勝・単勝の回収率を出します(予想する日の前日までの集計)。そのコースで<b>20回以上乗って複勝回収率100%以上</b>の騎手が乗る馬に「騎手◎狙い目」を付けます。回収率は配当から出す数字なので、AIの計算には入れず、表示と買い条件だけに使います。</p>
     <p>検証(2025年7月〜2026年12月、ウォークフォワード): 狙い目の馬は全体で4,661頭、複勝83%・単勝108%。単勝は大穴の数発が大きく、確実とは言えません。このうち<b>AI3位以内かつ6番人気以下</b>は約80頭で複勝95%・単勝74%でした。以前は複勝102%・単勝135%と載せていましたが、AIの学習をやり直すたびに大きく変わる数字だったので、3回の平均に直しました。頭数が少ないので「参考」として複勝・単勝各100円で記録していきます。</p>
-    <h2 class="sec">過去の検証(2024年12月〜2026年12月20日、4,430レース)</h2>
+    <h2 class="sec">過去の検証(特に書いていない行は 2024年12月〜2026年12月20日、4,430レース。本命の条件を見つけた期間)</h2>
     <div class="scroll"><table class="bt" id="bt"><thead><tr><th>買い方</th><th>頭数</th><th>3着内率</th><th>複勝回収率</th><th>単勝回収率</th></tr></thead><tbody></tbody></table></div>
     <p class="note">複勝110%の90%区間は84〜142%。年120頭ほどしか出ないので、記録を重ねて本当に続くかを見ていきます。AI順位で絞ると的中率は上がりますが、回収率ははっきりとは上がりませんでした。</p>
     <h2 class="sec">毎週の流れ</h2>
@@ -180,7 +179,7 @@ const ana=(rid,h)=>{const p=pop(rid,h);return !p?'<span class="cond wait">人気
 const wOpp=(r,h)=>r.horses.filter(x=>x.umaban!==h.umaban).slice().sort((a,b)=>a.ai_rank-b.ai_rank).slice(0,5);
 const wPay=(rid,a,b)=>{const x=RS[rid];if(!x)return 0;const t=(x.wide||[]).find(p=>{const q=p[0].split('-').map(Number);return q.includes(+a)&&q.includes(+b)});return t?t[1]:0};
 const wRes=(r,h)=>{const o=wOpp(r,h).filter(x=>fin(r.race_id,x.umaban));const hit=o.map(x=>[x,wPay(r.race_id,h.umaban,x.umaban)]).filter(v=>v[1]);return {n:o.length,pay:hit.reduce((s,v)=>s+v[1],0),hit}};
-const wLine=(r,h)=>{const o=wOpp(r,h);return +h.umaban>90||o.some(x=>+x.umaban>90)?'ワイド 相手: '+o.map(x=>esc(x.name)).join('・')+'(馬番は未定)':`ワイド <b>${esc(h.umaban)}</b> - <b>${o.map(x=>esc(x.umaban)).join('・')}</b>(各100円)`};
+const wLine=(r,h)=>{const o=wOpp(r,h);return +h.umaban>90||o.some(x=>+x.umaban>90)?'記録用 ワイド 相手: '+o.map(x=>esc(x.name)).join('・')+'(馬番は未定)':`記録用 ワイド <b>${esc(h.umaban)}</b> - <b>${o.map(x=>esc(x.umaban)).join('・')}</b>(各100円)`};
 const BI=D.bias||{},BU=D.bias_usual||{};
 /* トラックバイアス: 枠(内1-3/中4-6/外7-8)と脚質(最後のコーナー 前25%未満=先行/60%未満=中団/後方)の3着内の指数。100=頭数どおり。()は普段(2023年〜同じ場・芝ダ)。集計は cloud/track_bias.py と同じ */
 const biasBox=(day,place)=>{const rs=Object.values(BI).filter(b=>b.d===day&&b.p===place);if(!rs.length)return '';
@@ -200,7 +199,7 @@ $('sub').textContent=D.preds?`${D.preds.generated} 更新 ・ 学習${D.preds.tr
 
 /* 今週の本命 */
 const hon=[];races.forEach(r=>r.horses.forEach(h=>{if(h.furi5>=2)hon.push({r,h})}));
-$('picks').innerHTML='<h2>今週の本命 ★不利2回以上</h2>'+(hon.length?hon.map(({r,h})=>`<div class="pick" tabindex="0" data-rid="${esc(r.race_id)}"><span class="um w${esc(h.waku)}">${esc(umb(h.umaban))}</span><div><b>${esc(h.name)}</b><small>${esc(md(r.date))} ${esc(r.place)}${esc(r.R)}R ${esc(r.name)} ・ AI${esc(h.ai_rank)}位 ・ 不利${esc(h.furi5)}回${(q=>q?` ・ <b>${esc(q.n)}人気${q.o?' '+esc(q.o)+'倍':''}</b>(${esc(q.l)})`:'')(pop(r.race_id,h))}</small><small class="wl">${wLine(r,h)}</small></div>${RS[r.race_id]?`<span class="pickres">${finTag(r.race_id,h.umaban)||''}${(w=>fin(r.race_id,h.umaban)?'<br>ワイド '+(w.pay?`<b class="good">${yen(w.pay)}</b>`:'外れ')+`<small> / ${w.n*100}円</small>`:'')(wRes(r,h))}</span>`:'<span class="star">ワイド5点</span>'}</div>`).join(''):'<p class="note">今週の出馬表に該当馬はいません</p>');
+$('picks').innerHTML='<h2>検証中の本命 ★不利2回以上 <small class="note">記録用。買い目のおすすめではありません</small></h2>'+(hon.length?hon.map(({r,h})=>`<div class="pick" tabindex="0" data-rid="${esc(r.race_id)}"><span class="um w${esc(h.waku)}">${esc(umb(h.umaban))}</span><div><b>${esc(h.name)}</b><small>${esc(md(r.date))} ${esc(r.place)}${esc(r.R)}R ${esc(r.name)} ・ AI${esc(h.ai_rank)}位 ・ 不利${esc(h.furi5)}回${(q=>q?` ・ <b>${esc(q.n)}人気${q.o?' '+esc(q.o)+'倍':''}</b>(${esc(q.l)})`:'')(pop(r.race_id,h))}</small><small class="wl">${wLine(r,h)}</small></div>${RS[r.race_id]?`<span class="pickres">${finTag(r.race_id,h.umaban)||''}${(w=>fin(r.race_id,h.umaban)?'<br>ワイド '+(w.pay?`<b class="good">${yen(w.pay)}</b>`:'外れ')+`<small> / ${w.n*100}円</small>`:'')(wRes(r,h))}</span>`:'<span class="star">検証中</span>'}</div>`).join(''):'<p class="note">今週の出馬表に該当馬はいません</p>');
 const nr=[];races.forEach(r=>r.horses.forEach(h=>{if(h.nerai&&h.ai_rank<=3)nr.push({r,h})}));
 if(nr.length)$('picks').innerHTML+='<h2 style="margin-top:14px">騎手の狙い目(穴) 参考 <small class="note">AI3位以内。買うのは「6番人気以下 OK」の馬だけ</small></h2>'+nr.map(({r,h})=>`<div class="pick" tabindex="0" data-rid="${esc(r.race_id)}"><span class="um w${esc(h.waku)}">${esc(umb(h.umaban))}</span><div><b>${esc(h.name)}</b><small>${esc(md(r.date))} ${esc(r.place)}${esc(r.R)}R ・ ${esc(h.jockey)} このコース${esc(h.jc.n)}戦 複回収${esc(h.jc.fuk)}% ・ AI${esc(h.ai_rank)}位 ${ana(r.race_id,h)}</small></div>${RS[r.race_id]?`<span class="pickres">${finTag(r.race_id,h.umaban)}${payOf(r.race_id,'fuku',h.umaban)?'':'<br>外れ'}</span>`:'<span class="nerai">騎手◎</span>'}</div>`).join('');
 document.querySelectorAll('.pick').forEach(p=>{const go=()=>{const r=races.find(x=>x.race_id===p.dataset.rid);st.day=r.date;st.place=r.place;st.rid=r.race_id;tab('yoso');render();$('card').scrollIntoView({behavior:'smooth'})};p.onclick=go;p.onkeydown=e=>{if(e.key==='Enter')go()}});
@@ -257,13 +256,13 @@ function render(){
     return `<div class="res"><h4>結果</h4><ol>${top.map(([u,f])=>{const h=byU[u];return `<li><span class="fin f${f[0]}">${f[0]}着</span> ${esc(u)} ${esc(h?h.name:'')} <small class="note">${f[1]?esc(f[1])+'人気':''}${h?' ・ AI'+esc(h.ai_rank)+'位':''}</small></li>`}).join('')}</ol><div class="pays">${[pl('tan','単勝'),pl('fuku','複勝'),pl('umaren','馬連'),pl('wide','ワイド'),pl('sanrenpuku','3連複')].filter(Boolean).join(' ・ ')}</div><div class="ev">${ev.join('<br>')}</div></div>`})():'';
   const res={};rows.filter(x=>x.race_id===r.race_id).forEach(x=>res[x.umaban]=x);
   $('card').innerHTML=dsum+biasBox(st.day,st.place)+`<div class="rh"><h3>${esc(r.place)}${esc(r.R)}R ${esc(r.name)}</h3><span>${esc(r.start)}発走 ・ ${esc(r.surf==='ダ'?'ダート':r.surf)}${esc(r.dist)}m ・ ${esc(r.field)}頭 ・ 馬場 ${esc(r.baba||'未発表')}</span></div>
-  ${resBox}<div class="hl"><div class="hrow hhead"><span>AI</span><span>馬番</span><span>馬名</span><span>3着内</span><span class="why">根拠</span><span>人気</span></div>${r.horses.map(h=>{const w=res[h.umaban];const ft=finTag(r.race_id,h.umaban,false),fk0=payOf(r.race_id,'fuku',h.umaban),tn0=payOf(r.race_id,'tan',h.umaban),f0=fin(r.race_id,h.umaban);return `<div class="hrow ${h.furi5>=2?'hon':''} ${f0&&f0.rank&&f0.rank<=3?'top3':''}"><span class="rk">${esc(h.ai_rank)}</span><span class="um w${esc(h.waku)}">${esc(umb(h.umaban))}</span><div>${ft?ft+' ':''}<b>${esc(h.name)}</b>${h.furi5>=2?' <span class="star">★本命</span>':''}${h.nerai?' <span class="nerai">騎手◎狙い目</span>'+(h.ai_rank<=3?ana(r.race_id,h):''):''}${fk0?`<span class="pay">複勝${yen(fk0)}${tn0?'・単勝'+yen(tn0):''}</span>`:''}${h.furi5>=2?`<div class="note wl">${wLine(r,h)}</div>`:''}<div class="note">${esc(h.sex_age)} ${esc(h.jockey)} ${esc(h.kinryo)} ・ 近走 ${esc(h.past||'なし')} ・ 追切 ${esc(h.training||'-')}</div>${h.jc&&h.jc.n>=5?`<div class="note">騎手×このコース ${esc(h.jc.n)}戦[${esc(h.jc.rec.join('-'))}] 複回収${esc(h.jc.fuk)}% 単回収${esc(h.jc.tan)}%</div>`:''}${!ft&&w&&w.status==='done'?`<div class="note"><b>結果 ${esc(w.rank)}着 ・ 複勝${w.fuku?esc(w.fuku)+'円':'外れ'}</b></div>`:''}${h.furi_detail&&h.furi_detail.length?`<details><summary>不利${esc(h.furi5)}回の中身</summary>${h.furi_detail.map(f=>`<div>${esc(f.date)} ${esc(f.place)}${esc(f.R)}R: ${esc(f.text||'被害馬')}</div>`).join('')}</details>`:''}</div><span class="pr">${Math.round(h.prob*100)}%<span class="bar"><i style="width:${Math.min(100,Math.round(h.prob*100))}%"></i></span></span><div class="why">${h.plus.map(x=>`<span class="p">＋${esc(x)}</span>`).join('')}${h.minus.map(x=>`<span class="m">－${esc(x)}</span>`).join('')}</div>${(p=>`<span class="nk">${p?esc(p.n)+'人気':'-'}<small>${p&&p.o?esc(p.o)+'倍 ':''}${p?esc(p.l):''}</small></span>`)(pop(r.race_id,h))}</div>`}).join('')}</div>
+  ${resBox}<div class="hl"><div class="hrow hhead"><span>AI</span><span>馬番</span><span>馬名</span><span>3着内</span><span class="why">根拠</span><span>人気</span></div>${r.horses.map(h=>{const w=res[h.umaban];const ft=finTag(r.race_id,h.umaban,false),fk0=payOf(r.race_id,'fuku',h.umaban),tn0=payOf(r.race_id,'tan',h.umaban),f0=fin(r.race_id,h.umaban);return `<div class="hrow ${h.furi5>=2?'hon':''} ${f0&&f0.rank&&f0.rank<=3?'top3':''}"><span class="rk">${esc(h.ai_rank)}</span><span class="um w${esc(h.waku)}">${esc(umb(h.umaban))}</span><div>${ft?ft+' ':''}<b>${esc(h.name)}</b>${h.furi5>=2?' <span class="star">★本命(検証中)</span>':''}${h.nerai?' <span class="nerai">騎手◎狙い目</span>'+(h.ai_rank<=3?ana(r.race_id,h):''):''}${fk0?`<span class="pay">複勝${yen(fk0)}${tn0?'・単勝'+yen(tn0):''}</span>`:''}${h.furi5>=2?`<div class="note wl">${wLine(r,h)}</div>`:''}<div class="note">${esc(h.sex_age)} ${esc(h.jockey)} ${esc(h.kinryo)} ・ 近走 ${esc(h.past||'なし')} ・ 追切 ${esc(h.training||'-')}</div>${h.jc&&h.jc.n>=5?`<div class="note">騎手×このコース ${esc(h.jc.n)}戦[${esc(h.jc.rec.join('-'))}] 複回収${esc(h.jc.fuk)}% 単回収${esc(h.jc.tan)}%</div>`:''}${!ft&&w&&w.status==='done'?`<div class="note"><b>結果 ${esc(w.rank)}着 ・ 複勝${w.fuku?esc(w.fuku)+'円':'外れ'}</b></div>`:''}${h.furi_detail&&h.furi_detail.length?`<details><summary>不利${esc(h.furi5)}回の中身</summary>${h.furi_detail.map(f=>`<div>${esc(f.date)} ${esc(f.place)}${esc(f.R)}R: ${esc(f.text||'被害馬')}</div>`).join('')}</details>`:''}</div><span class="pr">${Math.round(h.prob*100)}%<span class="bar"><i style="width:${Math.min(100,Math.round(h.prob*100))}%"></i></span></span><div class="why">${h.plus.map(x=>`<span class="p">＋${esc(x)}</span>`).join('')}${h.minus.map(x=>`<span class="m">－${esc(x)}</span>`).join('')}</div>${(p=>`<span class="nk">${p?esc(p.n)+'人気':'-'}<small>${p&&p.o?esc(p.o)+'倍 ':''}${p?esc(p.l):''}</small></span>`)(pop(r.race_id,h))}</div>`}).join('')}</div>
   <p class="note">人気・オッズは当日の最新(発走90分前からは10分おき、レース後は確定)で、AIの計算には入っていません。${X?'着順の横の金額はその馬の複勝・単勝の払戻(100円あたり)です。':''}</p>`;
 }
 
 /* 記録 */
 const RULES=[['wide','本命 ワイド(AI上位5頭)',null,'wide'],['honmei','本命 複勝',r=>r.tags.includes('honmei'),'fuku'],['honmei','本命 単勝',r=>r.tags.includes('honmei'),'tan'],['h2','本命でAI2位以内 複勝',r=>r.tags.includes('honmei')&&r.ai_rank<=2,'fuku'],['nerai','騎手の狙い目(穴) 複勝',r=>r.tags.includes('nerai'),'fuku'],['nerai','騎手の狙い目(穴) 単勝',r=>r.tags.includes('nerai'),'tan'],['ai1','AI1位 複勝(参考)',r=>r.tags.includes('ai1'),'fuku']];
-const BT={'本命 ワイド(AI上位5頭)':'122%','本命 複勝':'110%','本命 単勝':'147%','本命でAI2位以内 複勝':'104%','AI1位 複勝(参考)':'85%','騎手の狙い目(穴) 複勝':'95%','騎手の狙い目(穴) 単勝':'74%'};
+const BT={'本命 ワイド(AI上位5頭)':'97%','本命 複勝':'92%','本命 単勝':'100%','本命でAI2位以内 複勝':'98%','AI1位 複勝(参考)':'85%','騎手の狙い目(穴) 複勝':'95%','騎手の狙い目(穴) 単勝':'74%'};
 $('sum').innerHTML=RULES.map(([k,l,f,c])=>{let n,p,hit;if(k==='wide'){const w=wAgg();n=w.n;p=w.p;hit=w.hit}else{const s=done.filter(f);n=s.length;p=s.reduce((a,r)=>a+r[c],0);hit=s.filter(r=>r[c]>0).length}const v=n?pct(p,n):null;return `<div class="box"><span>${esc(l)}</span><strong class="${v===null?'':v>=100?'good':'bad'}">${v===null?'—':v+'%'}</strong><em>${n}点 ・ 的中${hit} ・ 検証${BT[l]}</em></div>`}).join('');
 function curve(){const svg=$('curve'),W=svg.clientWidth,Hh=svg.clientHeight;const s=done.filter(r=>r.tags.includes('honmei')&&r.wide_n);if(!s.length){svg.innerHTML=`<text x="16" y="${Hh/2}" fill="currentColor" font-size="14">本命のワイドの結果が出ると、ここに累計収支の線が出ます</text>`;return}let c=0;const pts=[0,...s.map(r=>c+=r.wide-r.wide_n*100)];const mn=Math.min(0,...pts),mx=Math.max(0,...pts),pad=28;const x=i=>pad+i*(W-pad*2)/Math.max(1,pts.length-1),y=v=>pad+(mx-v)*(Hh-pad*2)/Math.max(1,mx-mn);svg.innerHTML=`<line x1="${pad}" x2="${W-pad}" y1="${y(0)}" y2="${y(0)}" stroke="var(--line)" stroke-width="2"/><polyline fill="none" stroke="var(--turf)" stroke-width="3" points="${pts.map((v,i)=>x(i)+','+y(v)).join(' ')}"/><text x="${W-pad}" y="${y(pts.at(-1))-8}" text-anchor="end" fill="currentColor" font-size="14" font-weight="700">${pts.at(-1)>=0?'+':''}${pts.at(-1)}円</text><text x="${pad}" y="${y(0)-6}" fill="var(--sub)" font-size="12">0円</text>`}
 window._curve=curve;if(!window._ro){window._ro=new ResizeObserver(()=>window._curve());window._ro.observe($('curve'))}
