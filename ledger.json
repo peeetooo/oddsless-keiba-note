@@ -4038,7 +4038,7 @@
    "tags": [
     "honmei"
    ],
-   "status": "pending",
+   "status": "done",
    "wide_opp": [
     [
      3,
@@ -4065,7 +4065,15 @@
      "コートアリシアン",
      5
     ]
-   ]
+   ],
+   "rank": 10,
+   "ninki": 9,
+   "odds": 23.2,
+   "fuku": 0,
+   "tan": 0,
+   "wide_n": 5,
+   "wide": 0,
+   "wide_hit": []
   },
   {
    "race_id": "202606050812",
@@ -4095,7 +4103,12 @@
     "ai1",
     "nerai"
    ],
-   "status": "pending"
+   "status": "done",
+   "rank": 13,
+   "ninki": 4,
+   "odds": 9.1,
+   "fuku": 0,
+   "tan": 0
   },
   {
    "race_id": "202609050801",
