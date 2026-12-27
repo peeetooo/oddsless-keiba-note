@@ -10,7 +10,7 @@ import sys, os, re, json, glob, time, random, datetime, tempfile, subprocess, ar
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
-import yahoo_collect as YC, yahoo_build as YB  # noqa: E402
+import yahoo_collect as YC, yahoo_build as YB, track_bias as TB  # noqa: E402
 JST = datetime.timezone(datetime.timedelta(hours=9))
 
 
@@ -34,9 +34,9 @@ def main():
             todo.append(r)
     print(f"{os.path.basename(pf)} {day}: 確認するレース {len(todo)}")
     n_odds = update_odds(P, R, day, now)
-    if not todo:
-        if n_odds: build(pf, rpath)
-        return
+    bpath = os.path.join(REPO, "bias.json")
+    B = json.load(open(bpath, encoding="utf-8")) if os.path.exists(bpath) else {}
+    nb0 = len(B)
     tmp = tempfile.mkdtemp(); os.makedirs(os.path.join(tmp, "payout"))
     got = 0
     for i, r in enumerate(todo):
@@ -58,10 +58,34 @@ def main():
         pay = YB.make_payout(yid, d)
         json.dump(pay, open(os.path.join(tmp, "payout", r["race_id"] + ".json"), "w", encoding="utf-8"), ensure_ascii=False)
         got += 1; print(f"  {r['place']}{r['R']}R 結果あり")
+        add_bias(B, r, d, h)
+    # 結果は取ってあるのに偏りの集計が無いレース(この機能より前の分など)を埋める
+    miss = [r for r in P["races"] if r["date"] <= day and r["race_id"] in R and r["race_id"] not in B][:80]
+    for r in miss:
+        time.sleep(2 + random.random())
+        try:
+            req = urllib.request.Request(YC.BASE + f"/keiba/race/result/{r['race_id'][2:]}", headers=YC.UA)
+            h = urllib.request.urlopen(req, timeout=30).read().decode("utf-8", errors="replace")
+        except Exception as e:
+            print(f"  {r['place']}{r['R']}R 偏り用の取得失敗: {e}"); continue
+        if YC.EXPECT["result"] in h: add_bias(B, r, YC.parse_result(h, r["race_id"][2:]), h)
+    if len(B) != nb0:
+        json.dump(B, open(bpath, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
+        print(f"  偏り {len(B) - nb0}レース追加")
     if got:
         subprocess.run([sys.executable, "-X", "utf8", os.path.join(HERE, "settle.py"), "--data", tmp, "--preds", pf,
                         "--ledger", os.path.join(REPO, "ledger.json"), "--results", rpath], check=True)
-    if got or n_odds: build(pf, rpath)
+    if got or n_odds or len(B) != nb0: build(pf, rpath)
+
+
+def add_bias(B, r, d, h):
+    """トラックバイアス用に、各馬の [枠, 最後のコーナーの順位(取れなければ0), 3着内=1] を残す。集計は track_bias.py と同じ決め方"""
+    if d.get("course_type") not in ("芝", "ダ"): return
+    rows = TB.starters(d)
+    if len(rows) < 4: return
+    pos = TB.corner_positions(h)
+    B[r["race_id"]] = {"d": r["date"], "p": r["place"], "s": d["course_type"], "b": d.get("baba") or "", "R": r["R"],
+                       "h": [[x["waku"], pos.get(x["umaban"], 0), int(TB.is_hit(x))] for x in rows]}
 
 
 def build(pf, rpath):
