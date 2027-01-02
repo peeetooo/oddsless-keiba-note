@@ -135,7 +135,8 @@ h2.sec{font-size:22px;margin:22px 0 10px}
     <div id="card"></div>
   </section>
   <section id="v-kiroku" hidden>
-    <h2 class="sec" style="margin-top:0">累計の成績(12/19から)</h2>
+    <h2 class="sec" style="margin-top:0" id="cumh">今年の成績</h2>
+    <div class="chips" id="yrs"></div>
     <div class="grid2" id="sum"></div>
     <h2 class="sec">本命のワイド(各100円)の収支の推移</h2>
     <svg id="curve" role="img" aria-label="本命のワイドの累計収支"></svg>
@@ -205,7 +206,7 @@ if(nr.length)$('picks').innerHTML+='<h2 style="margin-top:14px">騎手の狙い�
 document.querySelectorAll('.pick').forEach(p=>{const go=()=>{const r=races.find(x=>x.race_id===p.dataset.rid);st.day=r.date;st.place=r.place;st.rid=r.race_id;tab('yoso');render();$('card').scrollIntoView({behavior:'smooth'})};p.onclick=go;p.onkeydown=e=>{if(e.key==='Enter')go()}});
 
 /* 成績 */
-const done=rows.filter(r=>r.status==='done');
+let done=rows.filter(r=>r.status==='done');
 const wAgg=f=>{const s=done.filter(r=>r.tags.includes('honmei')&&r.wide_n&&(!f||f(r)));return{n:s.reduce((a,r)=>a+r.wide_n,0),p:s.reduce((a,r)=>a+r.wide,0),hit:s.reduce((a,r)=>a+(r.wide_hit||[]).length,0),h:s.length}};
 const agg=f=>{const s=done.filter(f);return{n:s.length,hit:s.filter(r=>r.fuku>0).length,fk:s.reduce((a,r)=>a+r.fuku,0),tn:s.reduce((a,r)=>a+r.tan,0),thit:s.filter(r=>r.tan>0).length}};
 const H=agg(r=>r.tags.includes('honmei'));
@@ -222,7 +223,13 @@ const WA=wAgg();
  $('stat').innerHTML=`<h2>${esc(ttl)}</h2>`+(!sd?'<div class="big">—</div><span class="note">記録はこれから</span>':
   `<div class="big">${wait?'結果待ち':W.n?'ワイド '+pct(W.p,W.n)+'%':'—'}</div><span class="note">${wait?`本命${all.length}頭。レースが終わると10〜20分で入ります`:`本命${all.length}頭${ds.length<all.length?`(確定${ds.length}頭)`:''} ・ ワイド${W.n}点・的中${W.hit}点 ・ 収支(ワイド・複勝・単勝)${pl>=0?'+':''}${pl.toLocaleString()}円`}</span>`+
   `<div class="kv"><div><span>複勝回収率</span><strong>${Hd.n?pct(Hd.fk,Hd.n)+'%':'—'}</strong></div><div><span>単勝回収率</span><strong>${Hd.n?pct(Hd.tn,Hd.n)+'%':'—'}</strong></div></div>`)+
-  `<p class="note" style="margin:10px 0 0"><a href="#kiroku" style="color:#cfe5d7">累計の成績は「記録」タブ</a></p>`;}
+  `<p class="note" style="margin:10px 0 0"><a href="#kiroku" style="color:#cfe5d7">今年の成績は「記録」タブ</a></p>`;}
+/* 記録タブは年ごとに集計(既定は今年。2027/1/1から数え直し、2026年の記録は「2026年」で見られる) */
+{const cy=new Date(Date.now()+9*3600e3).toISOString().slice(0,4);const ys=[...new Set(rows.map(r=>r.date.slice(0,4)))];if(!ys.includes(cy))ys.push(cy);ys.sort().reverse();
+ if(!st.yr||(st.yr!=='all'&&!ys.includes(st.yr)))st.yr=cy;
+ chips($('yrs'),[...ys.map(y=>[y,y+'年']),['all','すべて']],st.yr,v=>{st.yr=v;save();app(D)});
+ $('cumh').textContent=st.yr==='all'?'全期間の成績(2026/12/19から)':st.yr===cy?`今年(${cy}年)の成績`:`${st.yr}年の成績`;
+ if(st.yr!=='all')done=done.filter(r=>r.date.slice(0,4)===st.yr);}
 
 /* 予想 */
 const days=[...new Set(races.map(r=>r.date))].sort();
@@ -266,7 +273,7 @@ const BT={'本命 ワイド(AI上位5頭)':'97%','本命 複勝':'92%','本命 �
 $('sum').innerHTML=RULES.map(([k,l,f,c])=>{let n,p,hit;if(k==='wide'){const w=wAgg();n=w.n;p=w.p;hit=w.hit}else{const s=done.filter(f);n=s.length;p=s.reduce((a,r)=>a+r[c],0);hit=s.filter(r=>r[c]>0).length}const v=n?pct(p,n):null;return `<div class="box"><span>${esc(l)}</span><strong class="${v===null?'':v>=100?'good':'bad'}">${v===null?'—':v+'%'}</strong><em>${n}点 ・ 的中${hit} ・ 検証${BT[l]}</em></div>`}).join('');
 function curve(){const svg=$('curve'),W=svg.clientWidth,Hh=svg.clientHeight;const s=done.filter(r=>r.tags.includes('honmei')&&r.wide_n);if(!s.length){svg.innerHTML=`<text x="16" y="${Hh/2}" fill="currentColor" font-size="14">本命のワイドの結果が出ると、ここに累計収支の線が出ます</text>`;return}let c=0;const pts=[0,...s.map(r=>c+=r.wide-r.wide_n*100)];const mn=Math.min(0,...pts),mx=Math.max(0,...pts),pad=28;const x=i=>pad+i*(W-pad*2)/Math.max(1,pts.length-1),y=v=>pad+(mx-v)*(Hh-pad*2)/Math.max(1,mx-mn);svg.innerHTML=`<line x1="${pad}" x2="${W-pad}" y1="${y(0)}" y2="${y(0)}" stroke="var(--line)" stroke-width="2"/><polyline fill="none" stroke="var(--turf)" stroke-width="3" points="${pts.map((v,i)=>x(i)+','+y(v)).join(' ')}"/><text x="${W-pad}" y="${y(pts.at(-1))-8}" text-anchor="end" fill="currentColor" font-size="14" font-weight="700">${pts.at(-1)>=0?'+':''}${pts.at(-1)}円</text><text x="${pad}" y="${y(0)-6}" fill="var(--sub)" font-size="12">0円</text>`}
 window._curve=curve;if(!window._ro){window._ro=new ResizeObserver(()=>window._curve());window._ro.observe($('curve'))}
-function ledger(){chips($('lf'),[['honmei','本命'],['nerai','騎手の狙い目'],['ai1','AI1位'],['all','すべて']],st.lf,v=>{st.lf=v;save();ledger()});const s=rows.filter(r=>st.lf==='all'||r.tags.includes(st.lf)).slice().reverse();$('ledger').innerHTML=s.length?`<div class="scroll"><table class="stack"><thead><tr><th>日付</th><th>レース</th><th>馬</th><th>AI</th><th>人気</th><th>着順</th><th>複勝</th><th>単勝</th><th>ワイド</th></tr></thead><tbody>${s.map(r=>`<tr><td>${esc(md(r.date))}</td><td>${esc(r.place)}${esc(r.R)}R</td><td>${esc(umb(r.umaban))} ${esc(r.name)}${r.tags.includes('honmei')?' <span class="star">★</span>':''}${r.tags.includes('nerai')?' <span class="nerai">騎手◎</span>':''}</td><td>${esc(r.ai_rank)}位</td><td>${esc(r.ninki??r.ninki_pred??'-')}</td><td>${r.status==='done'?esc(r.rank)+'着':r.status==='void'?'取消':'未確定'}</td><td class="n">${r.status==='done'?(r.fuku?esc(r.fuku):'0'):''}</td><td class="n">${r.status==='done'&&(r.tags.includes('honmei')||r.tags.includes('nerai'))?(r.tan?esc(r.tan):'0'):''}</td><td class="n">${r.wide_n?`${esc(r.wide)}<small> / ${r.wide_n*100}</small>`:''}</td></tr>`).join('')}</tbody></table></div>`:'<div class="empty">まだ記録はありません。最初の週末のレースが終わると、ここに並びます。</div>'}
+function ledger(){chips($('lf'),[['honmei','本命'],['nerai','騎手の狙い目'],['ai1','AI1位'],['all','すべて']],st.lf,v=>{st.lf=v;save();ledger()});const s=rows.filter(r=>st.yr==='all'||r.date.slice(0,4)===st.yr).filter(r=>st.lf==='all'||r.tags.includes(st.lf)).slice().reverse();$('ledger').innerHTML=s.length?`<div class="scroll"><table class="stack"><thead><tr><th>日付</th><th>レース</th><th>馬</th><th>AI</th><th>人気</th><th>着順</th><th>複勝</th><th>単勝</th><th>ワイド</th></tr></thead><tbody>${s.map(r=>`<tr><td>${esc(md(r.date))}</td><td>${esc(r.place)}${esc(r.R)}R</td><td>${esc(umb(r.umaban))} ${esc(r.name)}${r.tags.includes('honmei')?' <span class="star">★</span>':''}${r.tags.includes('nerai')?' <span class="nerai">騎手◎</span>':''}</td><td>${esc(r.ai_rank)}位</td><td>${esc(r.ninki??r.ninki_pred??'-')}</td><td>${r.status==='done'?esc(r.rank)+'着':r.status==='void'?'取消':'未確定'}</td><td class="n">${r.status==='done'?(r.fuku?esc(r.fuku):'0'):''}</td><td class="n">${r.status==='done'&&(r.tags.includes('honmei')||r.tags.includes('nerai'))?(r.tan?esc(r.tan):'0'):''}</td><td class="n">${r.wide_n?`${esc(r.wide)}<small> / ${r.wide_n*100}</small>`:''}</td></tr>`).join('')}</tbody></table></div>`:'<div class="empty">まだ記録はありません。最初の週末のレースが終わると、ここに並びます。</div>'}
 ledger();
 
 /* 検証表 */
