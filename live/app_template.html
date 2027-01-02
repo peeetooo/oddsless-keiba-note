@@ -200,9 +200,10 @@ $('sub').textContent=D.preds?`${D.preds.generated} 更新 ・ 学習${D.preds.tr
 
 /* 今週の本命 */
 const hon=[];races.forEach(r=>r.horses.forEach(h=>{if(h.furi5>=2)hon.push({r,h})}));
-$('picks').innerHTML='<h2>検証中の本命 ★不利2回以上 <small class="note">記録用。買い目のおすすめではありません</small></h2>'+(hon.length?hon.map(({r,h})=>`<div class="pick" tabindex="0" data-rid="${esc(r.race_id)}"><span class="um w${esc(h.waku)}">${esc(umb(h.umaban))}</span><div><b>${esc(h.name)}</b><small>${esc(md(r.date))} ${esc(r.place)}${esc(r.R)}R ${esc(r.name)} ・ AI${esc(h.ai_rank)}位 ・ 不利${esc(h.furi5)}回${(q=>q?` ・ <b>${esc(q.n)}人気${q.o?' '+esc(q.o)+'倍':''}</b>(${esc(q.l)})`:'')(pop(r.race_id,h))}</small><small class="wl">${wLine(r,h)}</small></div>${RS[r.race_id]?`<span class="pickres">${finTag(r.race_id,h.umaban)||''}${(w=>fin(r.race_id,h.umaban)?'<br>ワイド '+(w.pay?`<b class="good">${yen(w.pay)}</b>`:'外れ')+`<small> / ${w.n*100}円</small>`:'')(wRes(r,h))}</span>`:'<span class="star">検証中</span>'}</div>`).join(''):'<p class="note">今週の出馬表に該当馬はいません</p>');
+const oldWeek=races.length&&races.every(r=>r.date.slice(0,4)<new Date(Date.now()+9*3600e3).toISOString().slice(0,4));
+$('picks').innerHTML=oldWeek?`<h2>今週の本命</h2><p class="note">${new Date(Date.now()+9*3600e3).getUTCFullYear()}年の予想はまだありません。開催週の前日の夕方に出ます。</p>`:'<h2>検証中の本命 ★不利2回以上 <small class="note">記録用。買い目のおすすめではありません</small></h2>'+(hon.length?hon.map(({r,h})=>`<div class="pick" tabindex="0" data-rid="${esc(r.race_id)}"><span class="um w${esc(h.waku)}">${esc(umb(h.umaban))}</span><div><b>${esc(h.name)}</b><small>${esc(md(r.date))} ${esc(r.place)}${esc(r.R)}R ${esc(r.name)} ・ AI${esc(h.ai_rank)}位 ・ 不利${esc(h.furi5)}回${(q=>q?` ・ <b>${esc(q.n)}人気${q.o?' '+esc(q.o)+'倍':''}</b>(${esc(q.l)})`:'')(pop(r.race_id,h))}</small><small class="wl">${wLine(r,h)}</small></div>${RS[r.race_id]?`<span class="pickres">${finTag(r.race_id,h.umaban)||''}${(w=>fin(r.race_id,h.umaban)?'<br>ワイド '+(w.pay?`<b class="good">${yen(w.pay)}</b>`:'外れ')+`<small> / ${w.n*100}円</small>`:'')(wRes(r,h))}</span>`:'<span class="star">検証中</span>'}</div>`).join(''):'<p class="note">今週の出馬表に該当馬はいません</p>');
 const nr=[];races.forEach(r=>r.horses.forEach(h=>{if(h.nerai&&h.ai_rank<=3)nr.push({r,h})}));
-if(nr.length)$('picks').innerHTML+='<h2 style="margin-top:14px">騎手の狙い目(穴) 参考 <small class="note">AI3位以内。買うのは「6番人気以下 OK」の馬だけ</small></h2>'+nr.map(({r,h})=>`<div class="pick" tabindex="0" data-rid="${esc(r.race_id)}"><span class="um w${esc(h.waku)}">${esc(umb(h.umaban))}</span><div><b>${esc(h.name)}</b><small>${esc(md(r.date))} ${esc(r.place)}${esc(r.R)}R ・ ${esc(h.jockey)} このコース${esc(h.jc.n)}戦 複回収${esc(h.jc.fuk)}% ・ AI${esc(h.ai_rank)}位 ${ana(r.race_id,h)}</small></div>${RS[r.race_id]?`<span class="pickres">${finTag(r.race_id,h.umaban)}${payOf(r.race_id,'fuku',h.umaban)?'':'<br>外れ'}</span>`:'<span class="nerai">騎手◎</span>'}</div>`).join('');
+if(nr.length&&!oldWeek)$('picks').innerHTML+='<h2 style="margin-top:14px">騎手の狙い目(穴) 参考 <small class="note">AI3位以内。買うのは「6番人気以下 OK」の馬だけ</small></h2>'+nr.map(({r,h})=>`<div class="pick" tabindex="0" data-rid="${esc(r.race_id)}"><span class="um w${esc(h.waku)}">${esc(umb(h.umaban))}</span><div><b>${esc(h.name)}</b><small>${esc(md(r.date))} ${esc(r.place)}${esc(r.R)}R ・ ${esc(h.jockey)} このコース${esc(h.jc.n)}戦 複回収${esc(h.jc.fuk)}% ・ AI${esc(h.ai_rank)}位 ${ana(r.race_id,h)}</small></div>${RS[r.race_id]?`<span class="pickres">${finTag(r.race_id,h.umaban)}${payOf(r.race_id,'fuku',h.umaban)?'':'<br>外れ'}</span>`:'<span class="nerai">騎手◎</span>'}</div>`).join('');
 document.querySelectorAll('.pick').forEach(p=>{const go=()=>{const r=races.find(x=>x.race_id===p.dataset.rid);st.day=r.date;st.place=r.place;st.rid=r.race_id;tab('yoso');render();$('card').scrollIntoView({behavior:'smooth'})};p.onclick=go;p.onkeydown=e=>{if(e.key==='Enter')go()}});
 
 /* 成績 */
@@ -213,14 +214,14 @@ const H=agg(r=>r.tags.includes('honmei'));
 const WA=wAgg();
 /* 上の枠: 今日の本命の成績(累計は「記録」タブ)。今日に本命がいなければ、結果が出た直近の日 */
 {const tdy=new Date(Date.now()+9*3600e3).toISOString().slice(0,10);const isH=r=>r.tags.includes('honmei');
- const hdays=[...new Set(rows.filter(isH).map(r=>r.date))].sort();
+ const hdays=[...new Set(rows.filter(isH).map(r=>r.date))].filter(d=>d.slice(0,4)===tdy.slice(0,4)).sort();   // 今年の分だけ
  const sd=hdays.includes(tdy)?tdy:hdays.filter(d=>d<tdy&&done.some(r=>r.date===d&&isH(r))).at(-1);
  const all=rows.filter(r=>r.date===sd&&isH(r)),ds=all.filter(r=>r.status==='done');
  const W=wAgg(r=>r.date===sd),Hd=agg(r=>r.date===sd&&isH(r));
  const ttl=!sd?'本命の成績':sd===tdy?`今日 ${md(sd)} の本命の成績`:`前回 ${md(sd)} の本命の成績`;
  const wait=sd&&!ds.length;
  const pl=W.p+Hd.fk+Hd.tn-(W.n+Hd.n*2)*100;
- $('stat').innerHTML=`<h2>${esc(ttl)}</h2>`+(!sd?'<div class="big">—</div><span class="note">記録はこれから</span>':
+ $('stat').innerHTML=`<h2>${esc(ttl)}</h2>`+(!sd?`<div class="big">—</div><span class="note">${tdy.slice(0,4)}年の本命の結果はまだありません</span>`:
   `<div class="big">${wait?'結果待ち':W.n?'ワイド '+pct(W.p,W.n)+'%':'—'}</div><span class="note">${wait?`本命${all.length}頭。レースが終わると10〜20分で入ります`:`本命${all.length}頭${ds.length<all.length?`(確定${ds.length}頭)`:''} ・ ワイド${W.n}点・的中${W.hit}点 ・ 収支(ワイド・複勝・単勝)${pl>=0?'+':''}${pl.toLocaleString()}円`}</span>`+
   `<div class="kv"><div><span>複勝回収率</span><strong>${Hd.n?pct(Hd.fk,Hd.n)+'%':'—'}</strong></div><div><span>単勝回収率</span><strong>${Hd.n?pct(Hd.tn,Hd.n)+'%':'—'}</strong></div></div>`)+
   `<p class="note" style="margin:10px 0 0"><a href="#kiroku" style="color:#cfe5d7">今年の成績は「記録」タブ</a></p>`;}
