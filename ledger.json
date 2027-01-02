@@ -4556,6 +4556,990 @@
    "odds": 4.1,
    "fuku": 180,
    "tan": 0
+  },
+  {
+   "race_id": "202706010101",
+   "date": "2027-01-04",
+   "place": "中山",
+   "R": 1,
+   "race_name": "サラ系3歳未勝利",
+   "umaban": 101,
+   "name": "アイアンペトラ",
+   "ai_rank": 2,
+   "prob": 0.491,
+   "furi5": 0,
+   "jc": {
+    "n": 173,
+    "rec": [
+     22,
+     21,
+     12,
+     118
+    ],
+    "fuk": 105,
+    "tan": 184
+   },
+   "ninki_pred": null,
+   "odds_pred": null,
+   "tags": [
+    "nerai"
+   ],
+   "status": "pending"
+  },
+  {
+   "race_id": "202706010101",
+   "date": "2027-01-04",
+   "place": "中山",
+   "R": 1,
+   "race_name": "サラ系3歳未勝利",
+   "umaban": 111,
+   "name": "マーゴットパラディ",
+   "ai_rank": 1,
+   "prob": 0.833,
+   "furi5": 0,
+   "jc": {
+    "n": 73,
+    "rec": [
+     13,
+     5,
+     5,
+     50
+    ],
+    "fuk": 75,
+    "tan": 107
+   },
+   "ninki_pred": null,
+   "odds_pred": null,
+   "tags": [
+    "ai1"
+   ],
+   "status": "pending"
+  },
+  {
+   "race_id": "202706010102",
+   "date": "2027-01-04",
+   "place": "中山",
+   "R": 2,
+   "race_name": "サラ系3歳未勝利",
+   "umaban": 101,
+   "name": "インヴィディア",
+   "ai_rank": 1,
+   "prob": 0.731,
+   "furi5": 0,
+   "jc": {
+    "n": 125,
+    "rec": [
+     4,
+     13,
+     6,
+     102
+    ],
+    "fuk": 68,
+    "tan": 44
+   },
+   "ninki_pred": null,
+   "odds_pred": null,
+   "tags": [
+    "ai1"
+   ],
+   "status": "pending"
+  },
+  {
+   "race_id": "202706010102",
+   "date": "2027-01-04",
+   "place": "中山",
+   "R": 2,
+   "race_name": "サラ系3歳未勝利",
+   "umaban": 105,
+   "name": "クローズコール",
+   "ai_rank": 2,
+   "prob": 0.592,
+   "furi5": 0,
+   "jc": {
+    "n": 122,
+    "rec": [
+     8,
+     4,
+     6,
+     104
+    ],
+    "fuk": 108,
+    "tan": 222
+   },
+   "ninki_pred": null,
+   "odds_pred": null,
+   "tags": [
+    "nerai"
+   ],
+   "status": "pending"
+  },
+  {
+   "race_id": "202706010103",
+   "date": "2027-01-04",
+   "place": "中山",
+   "R": 3,
+   "race_name": "サラ系3歳新馬",
+   "umaban": 106,
+   "name": "ダイヤモンドキャプ",
+   "ai_rank": 2,
+   "prob": 0.369,
+   "furi5": 0,
+   "jc": {
+    "n": 76,
+    "rec": [
+     13,
+     5,
+     14,
+     44
+    ],
+    "fuk": 125,
+    "tan": 170
+   },
+   "ninki_pred": null,
+   "odds_pred": null,
+   "tags": [
+    "nerai"
+   ],
+   "status": "pending"
+  },
+  {
+   "race_id": "202706010103",
+   "date": "2027-01-04",
+   "place": "中山",
+   "R": 3,
+   "race_name": "サラ系3歳新馬",
+   "umaban": 107,
+   "name": "テーオーレグナス",
+   "ai_rank": 1,
+   "prob": 0.41,
+   "furi5": 0,
+   "jc": {
+    "n": 50,
+    "rec": [
+     5,
+     4,
+     6,
+     35
+    ],
+    "fuk": 63,
+    "tan": 92
+   },
+   "ninki_pred": null,
+   "odds_pred": null,
+   "tags": [
+    "ai1"
+   ],
+   "status": "pending"
+  },
+  {
+   "race_id": "202706010105",
+   "date": "2027-01-04",
+   "place": "中山",
+   "R": 5,
+   "race_name": "サラ系3歳未勝利",
+   "umaban": 102,
+   "name": "エクスマキナ",
+   "ai_rank": 1,
+   "prob": 0.439,
+   "furi5": 0,
+   "jc": {
+    "n": 84,
+    "rec": [
+     4,
+     6,
+     4,
+     70
+    ],
+    "fuk": 42,
+    "tan": 26
+   },
+   "ninki_pred": null,
+   "odds_pred": null,
+   "tags": [
+    "ai1"
+   ],
+   "status": "pending"
+  },
+  {
+   "race_id": "202706010106",
+   "date": "2027-01-04",
+   "place": "中山",
+   "R": 6,
+   "race_name": "サラ系3歳新馬",
+   "umaban": 109,
+   "name": "ハイアイディール",
+   "ai_rank": 1,
+   "prob": 0.401,
+   "furi5": 0,
+   "jc": {
+    "n": 20,
+    "rec": [
+     3,
+     1,
+     4,
+     12
+    ],
+    "fuk": 54,
+    "tan": 52
+   },
+   "ninki_pred": null,
+   "odds_pred": null,
+   "tags": [
+    "ai1"
+   ],
+   "status": "pending"
+  },
+  {
+   "race_id": "202706010107",
+   "date": "2027-01-04",
+   "place": "中山",
+   "R": 7,
+   "race_name": "サラ系4歳上500万円以下",
+   "umaban": 110,
+   "name": "ランスノーブル",
+   "ai_rank": 1,
+   "prob": 0.46,
+   "furi5": 0,
+   "jc": {
+    "n": 161,
+    "rec": [
+     8,
+     18,
+     8,
+     127
+    ],
+    "fuk": 78,
+    "tan": 56
+   },
+   "ninki_pred": null,
+   "odds_pred": null,
+   "tags": [
+    "ai1"
+   ],
+   "status": "pending"
+  },
+  {
+   "race_id": "202706010108",
+   "date": "2027-01-04",
+   "place": "中山",
+   "R": 8,
+   "race_name": "サラ系4歳上500万円以下",
+   "umaban": 111,
+   "name": "ショウナンマルチ",
+   "ai_rank": 1,
+   "prob": 0.525,
+   "furi5": 0,
+   "jc": {
+    "n": 48,
+    "rec": [
+     2,
+     3,
+     4,
+     39
+    ],
+    "fuk": 71,
+    "tan": 39
+   },
+   "ninki_pred": null,
+   "odds_pred": null,
+   "tags": [
+    "ai1"
+   ],
+   "status": "pending"
+  },
+  {
+   "race_id": "202706010109",
+   "date": "2027-01-04",
+   "place": "中山",
+   "R": 9,
+   "race_name": "招福ステークス",
+   "umaban": 107,
+   "name": "チャーリー",
+   "ai_rank": 2,
+   "prob": 0.521,
+   "furi5": 1,
+   "jc": {
+    "n": 76,
+    "rec": [
+     13,
+     5,
+     14,
+     44
+    ],
+    "fuk": 125,
+    "tan": 170
+   },
+   "ninki_pred": null,
+   "odds_pred": null,
+   "tags": [
+    "nerai"
+   ],
+   "status": "pending"
+  },
+  {
+   "race_id": "202706010109",
+   "date": "2027-01-04",
+   "place": "中山",
+   "R": 9,
+   "race_name": "招福ステークス",
+   "umaban": 111,
+   "name": "ミスターキャンベラ",
+   "ai_rank": 1,
+   "prob": 0.665,
+   "furi5": 0,
+   "jc": {
+    "n": 201,
+    "rec": [
+     35,
+     22,
+     18,
+     126
+    ],
+    "fuk": 69,
+    "tan": 59
+   },
+   "ninki_pred": null,
+   "odds_pred": null,
+   "tags": [
+    "ai1"
+   ],
+   "status": "pending"
+  },
+  {
+   "race_id": "202706010110",
+   "date": "2027-01-04",
+   "place": "中山",
+   "R": 10,
+   "race_name": "ジュニアカップ",
+   "umaban": 108,
+   "name": "ダノンダックス",
+   "ai_rank": 1,
+   "prob": 0.468,
+   "furi5": 0,
+   "jc": {
+    "n": 105,
+    "rec": [
+     15,
+     17,
+     9,
+     64
+    ],
+    "fuk": 81,
+    "tan": 53
+   },
+   "ninki_pred": null,
+   "odds_pred": null,
+   "tags": [
+    "ai1"
+   ],
+   "status": "pending"
+  },
+  {
+   "race_id": "202706010111",
+   "date": "2027-01-04",
+   "place": "中山",
+   "R": 11,
+   "race_name": "日刊スポーツ賞中山金杯",
+   "umaban": 102,
+   "name": "カラマティアノス",
+   "ai_rank": 1,
+   "prob": 0.342,
+   "furi5": 0,
+   "jc": {
+    "n": 89,
+    "rec": [
+     11,
+     12,
+     7,
+     59
+    ],
+    "fuk": 103,
+    "tan": 211
+   },
+   "ninki_pred": null,
+   "odds_pred": null,
+   "tags": [
+    "ai1",
+    "nerai"
+   ],
+   "status": "pending"
+  },
+  {
+   "race_id": "202706010112",
+   "date": "2027-01-04",
+   "place": "中山",
+   "R": 12,
+   "race_name": "サラ系4歳上1000万円以下",
+   "umaban": 105,
+   "name": "ゴールドアーチ",
+   "ai_rank": 2,
+   "prob": 0.453,
+   "furi5": 0,
+   "jc": {
+    "n": 24,
+    "rec": [
+     6,
+     3,
+     2,
+     13
+    ],
+    "fuk": 108,
+    "tan": 293
+   },
+   "ninki_pred": null,
+   "odds_pred": null,
+   "tags": [
+    "nerai"
+   ],
+   "status": "pending"
+  },
+  {
+   "race_id": "202706010112",
+   "date": "2027-01-04",
+   "place": "中山",
+   "R": 12,
+   "race_name": "サラ系4歳上1000万円以下",
+   "umaban": 109,
+   "name": "タカスタカスタカス",
+   "ai_rank": 1,
+   "prob": 0.819,
+   "furi5": 0,
+   "jc": {
+    "n": 152,
+    "rec": [
+     31,
+     25,
+     13,
+     83
+    ],
+    "fuk": 79,
+    "tan": 79
+   },
+   "ninki_pred": null,
+   "odds_pred": null,
+   "tags": [
+    "ai1"
+   ],
+   "status": "pending"
+  },
+  {
+   "race_id": "202708010101",
+   "date": "2027-01-04",
+   "place": "京都",
+   "R": 1,
+   "race_name": "サラ系3歳未勝利",
+   "umaban": 114,
+   "name": "ラッシャー",
+   "ai_rank": 1,
+   "prob": 0.577,
+   "furi5": 0,
+   "jc": {
+    "n": 206,
+    "rec": [
+     22,
+     16,
+     21,
+     147
+    ],
+    "fuk": 110,
+    "tan": 131
+   },
+   "ninki_pred": null,
+   "odds_pred": null,
+   "tags": [
+    "ai1",
+    "nerai"
+   ],
+   "status": "pending"
+  },
+  {
+   "race_id": "202708010102",
+   "date": "2027-01-04",
+   "place": "京都",
+   "R": 2,
+   "race_name": "サラ系3歳未勝利",
+   "umaban": 104,
+   "name": "カツダルマ",
+   "ai_rank": 1,
+   "prob": 0.684,
+   "furi5": 0,
+   "jc": {
+    "n": 54,
+    "rec": [
+     5,
+     9,
+     6,
+     34
+    ],
+    "fuk": 79,
+    "tan": 79
+   },
+   "ninki_pred": null,
+   "odds_pred": null,
+   "tags": [
+    "ai1"
+   ],
+   "status": "pending"
+  },
+  {
+   "race_id": "202708010103",
+   "date": "2027-01-04",
+   "place": "京都",
+   "R": 3,
+   "race_name": "サラ系3歳未勝利",
+   "umaban": 104,
+   "name": "キフクマル",
+   "ai_rank": 1,
+   "prob": 0.472,
+   "furi5": 0,
+   "jc": {
+    "n": 185,
+    "rec": [
+     32,
+     24,
+     22,
+     107
+    ],
+    "fuk": 77,
+    "tan": 70
+   },
+   "ninki_pred": null,
+   "odds_pred": null,
+   "tags": [
+    "ai1"
+   ],
+   "status": "pending"
+  },
+  {
+   "race_id": "202708010104",
+   "date": "2027-01-04",
+   "place": "京都",
+   "R": 4,
+   "race_name": "サラ系3歳新馬",
+   "umaban": 104,
+   "name": "ウォータービート",
+   "ai_rank": 1,
+   "prob": 0.197,
+   "furi5": 0,
+   "jc": {
+    "n": 88,
+    "rec": [
+     6,
+     5,
+     6,
+     71
+    ],
+    "fuk": 71,
+    "tan": 89
+   },
+   "ninki_pred": null,
+   "odds_pred": null,
+   "tags": [
+    "ai1"
+   ],
+   "status": "pending"
+  },
+  {
+   "race_id": "202708010105",
+   "date": "2027-01-04",
+   "place": "京都",
+   "R": 5,
+   "race_name": "サラ系3歳新馬",
+   "umaban": 105,
+   "name": "サルティリア",
+   "ai_rank": 1,
+   "prob": 0.451,
+   "furi5": 0,
+   "jc": {
+    "n": 49,
+    "rec": [
+     15,
+     8,
+     5,
+     21
+    ],
+    "fuk": 73,
+    "tan": 87
+   },
+   "ninki_pred": null,
+   "odds_pred": null,
+   "tags": [
+    "ai1"
+   ],
+   "status": "pending"
+  },
+  {
+   "race_id": "202708010106",
+   "date": "2027-01-04",
+   "place": "京都",
+   "R": 6,
+   "race_name": "サラ系4歳上500万円以下",
+   "umaban": 115,
+   "name": "レッドフレーザー",
+   "ai_rank": 1,
+   "prob": 0.425,
+   "furi5": 0,
+   "jc": {
+    "n": 152,
+    "rec": [
+     29,
+     22,
+     8,
+     93
+    ],
+    "fuk": 67,
+    "tan": 50
+   },
+   "ninki_pred": null,
+   "odds_pred": null,
+   "tags": [
+    "ai1"
+   ],
+   "status": "pending"
+  },
+  {
+   "race_id": "202708010107",
+   "date": "2027-01-04",
+   "place": "京都",
+   "R": 7,
+   "race_name": "サラ系4歳上500万円以下",
+   "umaban": 112,
+   "name": "フィンガーレイクス",
+   "ai_rank": 1,
+   "prob": 0.48,
+   "furi5": 0,
+   "jc": {
+    "n": 78,
+    "rec": [
+     7,
+     10,
+     13,
+     48
+    ],
+    "fuk": 63,
+    "tan": 33
+   },
+   "ninki_pred": null,
+   "odds_pred": null,
+   "tags": [
+    "ai1"
+   ],
+   "status": "pending"
+  },
+  {
+   "race_id": "202708010108",
+   "date": "2027-01-04",
+   "place": "京都",
+   "R": 8,
+   "race_name": "サラ系4歳上1000万円以下",
+   "umaban": 107,
+   "name": "タイセイディアマン",
+   "ai_rank": 1,
+   "prob": 0.737,
+   "furi5": 0,
+   "jc": {
+    "n": 140,
+    "rec": [
+     16,
+     14,
+     12,
+     98
+    ],
+    "fuk": 119,
+    "tan": 110
+   },
+   "ninki_pred": null,
+   "odds_pred": null,
+   "tags": [
+    "ai1",
+    "nerai"
+   ],
+   "status": "pending"
+  },
+  {
+   "race_id": "202708010109",
+   "date": "2027-01-04",
+   "place": "京都",
+   "R": 9,
+   "race_name": "寿ステークス",
+   "umaban": 101,
+   "name": "カムアップローゼス",
+   "ai_rank": 1,
+   "prob": 0.685,
+   "furi5": 0,
+   "jc": {
+    "n": 56,
+    "rec": [
+     16,
+     11,
+     9,
+     20
+    ],
+    "fuk": 95,
+    "tan": 79
+   },
+   "ninki_pred": null,
+   "odds_pred": null,
+   "tags": [
+    "ai1"
+   ],
+   "status": "pending"
+  },
+  {
+   "race_id": "202708010110",
+   "date": "2027-01-04",
+   "place": "京都",
+   "R": 10,
+   "race_name": "初夢ステークス",
+   "umaban": 104,
+   "name": "ソルチェリア",
+   "ai_rank": 1,
+   "prob": 0.482,
+   "furi5": 0,
+   "jc": {
+    "n": 206,
+    "rec": [
+     22,
+     16,
+     21,
+     147
+    ],
+    "fuk": 110,
+    "tan": 131
+   },
+   "ninki_pred": null,
+   "odds_pred": null,
+   "tags": [
+    "ai1",
+    "nerai"
+   ],
+   "status": "pending"
+  },
+  {
+   "race_id": "202708010111",
+   "date": "2027-01-04",
+   "place": "京都",
+   "R": 11,
+   "race_name": "スポニチ賞京都金杯",
+   "umaban": 102,
+   "name": "ウォーターリヒト",
+   "ai_rank": 10,
+   "prob": 0.162,
+   "furi5": 2,
+   "jc": {
+    "n": 100,
+    "rec": [
+     3,
+     8,
+     3,
+     86
+    ],
+    "fuk": 141,
+    "tan": 35
+   },
+   "ninki_pred": null,
+   "odds_pred": null,
+   "tags": [
+    "honmei"
+   ],
+   "status": "pending",
+   "wide_opp": [
+    [
+     110,
+     "ディールメーカー",
+     1
+    ],
+    [
+     101,
+     "アクセス",
+     2
+    ],
+    [
+     117,
+     "リアライズシリウス",
+     3
+    ],
+    [
+     111,
+     "デンプシー",
+     4
+    ],
+    [
+     106,
+     "キープカルム",
+     5
+    ]
+   ]
+  },
+  {
+   "race_id": "202708010111",
+   "date": "2027-01-04",
+   "place": "京都",
+   "R": 11,
+   "race_name": "スポニチ賞京都金杯",
+   "umaban": 110,
+   "name": "ディールメーカー",
+   "ai_rank": 1,
+   "prob": 0.391,
+   "furi5": 0,
+   "jc": {
+    "n": 64,
+    "rec": [
+     22,
+     15,
+     5,
+     22
+    ],
+    "fuk": 96,
+    "tan": 119
+   },
+   "ninki_pred": null,
+   "odds_pred": null,
+   "tags": [
+    "ai1"
+   ],
+   "status": "pending"
+  },
+  {
+   "race_id": "202708010111",
+   "date": "2027-01-04",
+   "place": "京都",
+   "R": 11,
+   "race_name": "スポニチ賞京都金杯",
+   "umaban": 117,
+   "name": "リアライズシリウス",
+   "ai_rank": 3,
+   "prob": 0.349,
+   "furi5": 2,
+   "jc": {
+    "n": 81,
+    "rec": [
+     6,
+     11,
+     8,
+     56
+    ],
+    "fuk": 58,
+    "tan": 42
+   },
+   "ninki_pred": null,
+   "odds_pred": null,
+   "tags": [
+    "honmei"
+   ],
+   "status": "pending",
+   "wide_opp": [
+    [
+     110,
+     "ディールメーカー",
+     1
+    ],
+    [
+     101,
+     "アクセス",
+     2
+    ],
+    [
+     111,
+     "デンプシー",
+     4
+    ],
+    [
+     106,
+     "キープカルム",
+     5
+    ],
+    [
+     113,
+     "ファーヴェント",
+     6
+    ]
+   ]
+  },
+  {
+   "race_id": "202708010112",
+   "date": "2027-01-04",
+   "place": "京都",
+   "R": 12,
+   "race_name": "サラ系4歳上1000万円以下",
+   "umaban": 101,
+   "name": "オオナミコナミ",
+   "ai_rank": 15,
+   "prob": 0.055,
+   "furi5": 2,
+   "jc": {
+    "n": 8,
+    "rec": [
+     1,
+     0,
+     0,
+     7
+    ],
+    "fuk": 304,
+    "tan": 1720
+   },
+   "ninki_pred": null,
+   "odds_pred": null,
+   "tags": [
+    "honmei"
+   ],
+   "status": "pending",
+   "wide_opp": [
+    [
+     112,
+     "ナルキッソス",
+     1
+    ],
+    [
+     110,
+     "ダガーリング",
+     2
+    ],
+    [
+     107,
+     "ジーネキング",
+     3
+    ],
+    [
+     111,
+     "ダンデノン",
+     4
+    ],
+    [
+     116,
+     "マーゴットラヴミー",
+     5
+    ]
+   ]
+  },
+  {
+   "race_id": "202708010112",
+   "date": "2027-01-04",
+   "place": "京都",
+   "R": 12,
+   "race_name": "サラ系4歳上1000万円以下",
+   "umaban": 112,
+   "name": "ナルキッソス",
+   "ai_rank": 1,
+   "prob": 0.618,
+   "furi5": 0,
+   "jc": {
+    "n": 30,
+    "rec": [
+     1,
+     5,
+     3,
+     21
+    ],
+    "fuk": 48,
+    "tan": 17
+   },
+   "ninki_pred": null,
+   "odds_pred": null,
+   "tags": [
+    "ai1"
+   ],
+   "status": "pending"
   }
  ]
 }
